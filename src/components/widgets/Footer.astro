@@ -55,6 +55,13 @@ const t = useTranslations(lang);
               </>
             ))
           }
+          {secondaryLinks.length > 0 && ' · '}
+          <button
+            type="button"
+            data-cc="show-preferencesModal"
+            class="text-muted hover:text-gray-700 dark:text-gray-400 hover:underline transition duration-150 ease-in-out"
+            set:html={t('nav.cookie-settings')}
+          />
         </div>
       </div>
       {

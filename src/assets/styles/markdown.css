@@ -66,6 +66,15 @@
   margin-bottom: 0;
 }
 
+/* Lettered sub-lists in legal texts: a) b) c) */
+.markdown-content ol[type='a'] {
+  list-style-type: lower-alpha;
+}
+
+.markdown-content ol[type='a'] > li::marker {
+  content: counter(list-item, lower-alpha) ') ';
+}
+
 .markdown-content a {
   color: var(--aw-color-primary);
   text-decoration: underline;

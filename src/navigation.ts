@@ -62,6 +62,7 @@ export const footerData = {
   secondaryLinks: [
     { text: 'legal-notice', href: getPermalink('/legal-notice') },
     { text: 'privacy', href: getPermalink('/privacy') },
+    { text: 'terms', href: getPermalink('/terms') },
   ],
   socialLinks: [
     // { ariaLabel: 'X', icon: 'tabler:brand-x', href: '#' },
