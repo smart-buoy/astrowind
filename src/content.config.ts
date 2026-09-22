@@ -1,4 +1,5 @@
-import { z, defineCollection } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const metadataDefinition = () =>
@@ -7,7 +8,7 @@ const metadataDefinition = () =>
       title: z.string().optional(),
       ignoreTitleTemplate: z.boolean().optional(),
 
-      canonical: z.string().url().optional(),
+      canonical: z.url().optional(),
 
       robots: z
         .object({
@@ -110,10 +111,10 @@ const teamCollection = defineCollection({
     order: z.number().optional(),
     position: localizedString().optional(),
     description: localizedString().optional(),
-    socialFacebook: z.string().url().optional(),
-    socialX: z.string().url().optional(),
-    socialLinkedIn: z.string().url().optional(),
-    socialInstagram: z.string().url().optional(),
+    socialFacebook: z.url().optional(),
+    socialX: z.url().optional(),
+    socialLinkedIn: z.url().optional(),
+    socialInstagram: z.url().optional(),
   }),
 });
 

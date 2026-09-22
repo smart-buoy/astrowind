@@ -1,4 +1,4 @@
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 import enYaml from './locales/en.yml?raw';
 import deYaml from './locales/de.yml?raw';
 
@@ -18,20 +18,13 @@ const localeRaw: Record<LangCode, string> = {
 };
 
 /** Flatten nested { a: { b: "value" } } to { "a.b": "value" } for lookup. */
-function flattenKeys(
-  obj: Record<string, unknown>,
-  prefix = ''
-): Record<string, string> {
+function flattenKeys(obj: Record<string, unknown>, prefix = ''): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(obj)) {
     const key = prefix ? `${prefix}.${k}` : k;
     if (typeof v === 'string') {
       out[key] = v;
-    } else if (
-      v !== null &&
-      typeof v === 'object' &&
-      !Array.isArray(v)
-    ) {
+    } else if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
       Object.assign(out, flattenKeys(v as Record<string, unknown>, key));
     }
   }
@@ -39,7 +32,7 @@ function flattenKeys(
 }
 
 function parseLocale(raw: string): Record<string, string> {
-  const parsed = yaml.load(raw);
+  const parsed = load(raw);
   if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
     return flattenKeys(parsed as Record<string, unknown>);
   }
@@ -47,10 +40,7 @@ function parseLocale(raw: string): Record<string, string> {
 }
 
 export const ui: Record<LangCode, Record<string, string>> = Object.fromEntries(
-  (Object.entries(localeRaw) as [LangCode, string][]).map(([lang, raw]) => [
-    lang,
-    parseLocale(raw),
-  ])
+  (Object.entries(localeRaw) as [LangCode, string][]).map(([lang, raw]) => [lang, parseLocale(raw)])
 ) as Record<LangCode, Record<string, string>>;
 
 /**

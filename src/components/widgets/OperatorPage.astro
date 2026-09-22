@@ -75,12 +75,12 @@ const operatorAdvantages = operatorAdvantagesEntries
     <span class="text-primary dark:text-white highlight">{t('operator.hero.title')}</span>
   </Fragment>
 
-  <Fragment slot="subtitle">
-    {t('operator.hero.sub-title')}
-  </Fragment>
+  <Fragment slot="subtitle">{t('operator.hero.sub-title')}</Fragment>
 
   <div slot="actions" class="flex max-w-sm gap-4">
-    <Button variant="primary" type="button" data-newsletter-open>{t('operator.cta.button')}</Button>
+    <Button variant="primary" type="button" data-newsletter-open>
+      {t('operator.cta.button')}
+    </Button>
   </div>
 </Hero2>
 
@@ -95,42 +95,41 @@ const operatorAdvantages = operatorAdvantagesEntries
 
 <!-- Features Widget *************** -->
 
-{
-  operatorAdvantages.length > 0 && (
-    <WidgetWrapper id="features" containerClass="max-w-6xl">
-      <Headline
-        title={t('operator.highlights.title')}
-        subtitle={t('operator.highlights.sub-title')}
-        tagline={t('operator.highlights.tagline')}
-      />
-      <div class="grid gap-x-10 gap-y-14 sm:grid-cols-2">
-        {operatorAdvantages.map((advantage) => (
-          <article class="max-w-xl">
-            <div class="flex items-center gap-4">
-              <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary text-white">
-                <Icon name={advantage.icon} class="h-7 w-7" />
-              </div>
-              <h3 class="text-xl font-bold dark:text-white">{advantage.title}</h3>
-            </div>
-            <div class="operator-advantages-richtext mt-4 text-muted dark:text-slate-300" set:html={advantage.descriptionHtml} />
-          </article>
-        ))}
-      </div>
-    </WidgetWrapper>
-  )
-}
-
-{
-  carouselItems.length > 0 && (
-    <PageCarousel
-      id="operator-carousel"
-      title={t('operator.carousel.title')}
-      subtitle={t('operator.carousel.sub-title')}
-      tagline={t('operator.carousel.tagline')}
-      items={carouselItems}
+{operatorAdvantages.length > 0 && (
+  <WidgetWrapper id="features" containerClass="max-w-6xl">
+    <Headline
+      title={t('operator.highlights.title')}
+      subtitle={t('operator.highlights.sub-title')}
+      tagline={t('operator.highlights.tagline')}
     />
-  )
-}
+    <div class="grid gap-x-10 gap-y-14 sm:grid-cols-2">
+      {operatorAdvantages.map((advantage) => (
+        <article class="max-w-xl">
+          <div class="flex items-center gap-4">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+              <Icon name={advantage.icon} class="h-7 w-7" />
+            </div>
+            <h3 class="text-xl font-bold dark:text-white">{advantage.title}</h3>
+          </div>
+          <div
+            class="operator-advantages-richtext mt-4 text-muted dark:text-slate-300"
+            set:html={advantage.descriptionHtml}
+          />
+        </article>
+      ))}
+    </div>
+  </WidgetWrapper>
+)}
+
+{carouselItems.length > 0 && (
+  <PageCarousel
+    id="operator-carousel"
+    title={t('operator.carousel.title')}
+    subtitle={t('operator.carousel.sub-title')}
+    tagline={t('operator.carousel.tagline')}
+    items={carouselItems}
+  />
+)}
 
 <div class="mx-auto max-w-6xl px-4 md:px-6">
   <CallToActionBanner
@@ -142,17 +141,15 @@ const operatorAdvantages = operatorAdvantagesEntries
 </div>
 
 <!-- FAQs Widget ******************* -->
-{
-  faqs.length > 0 && (
-    <FAQs
-      title={t('operator.faq.title')}
-      subtitle={t('operator.faq.sub-title')}
-      tagline={t('operator.faq.tagline')}
-      classes={{ container: 'max-w-6xl' }}
-      items={faqs}
-    />
-  )
-}
+{faqs.length > 0 && (
+  <FAQs
+    title={t('operator.faq.title')}
+    subtitle={t('operator.faq.sub-title')}
+    tagline={t('operator.faq.tagline')}
+    classes={{ container: 'max-w-6xl' }}
+    items={faqs}
+  />
+)}
 
 <style>
   .operator-advantages-richtext :global(p) {

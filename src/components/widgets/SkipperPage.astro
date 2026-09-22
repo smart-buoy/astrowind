@@ -71,7 +71,6 @@ const skipperAdvantages = skipperAdvantagesEntries
       icon: d.icon ?? 'tabler:circle-check',
     };
   });
-
 ---
 
 <!-- Hero Widget ******************* -->
@@ -82,16 +81,14 @@ const skipperAdvantages = skipperAdvantagesEntries
     alt: 'SmartBuoy App Image',
   }}
 >
-  <Fragment slot="title">
-    {t('skipper.hero.headline')}
-  </Fragment>
+  <Fragment slot="title">{t('skipper.hero.headline')}</Fragment>
 
-  <Fragment slot="subtitle">
-    {t('skipper.hero.subtitle')}
-  </Fragment>
+  <Fragment slot="subtitle">{t('skipper.hero.subtitle')}</Fragment>
 
   <div slot="actions" class="flex max-w-sm gap-4">
-    <Button variant="primary" type="button" data-newsletter-open>{t('skipper.cta.button')}</Button>
+    <Button variant="primary" type="button" data-newsletter-open>
+      {t('skipper.cta.button')}
+    </Button>
   </div>
 </Hero2>
 
@@ -106,42 +103,41 @@ const skipperAdvantages = skipperAdvantagesEntries
 
 <!-- Features Widget *************** -->
 
-{
-  skipperAdvantages.length > 0 && (
-    <WidgetWrapper id="features" containerClass="max-w-6xl">
-      <Headline
-        title={t('skipper.highlights.title')}
-        subtitle={t('skipper.highlights.sub-title')}
-        tagline={t('skipper.highlights.tagline')}
-      />
-      <div class="grid gap-x-10 gap-y-14 sm:grid-cols-2">
-        {skipperAdvantages.map((advantage) => (
-          <article class="max-w-xl">
-            <div class="flex items-center gap-4">
-              <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary text-white">
-                <Icon name={advantage.icon} class="h-7 w-7" />
-              </div>
-              <h3 class="text-xl font-bold dark:text-white">{advantage.title}</h3>
-            </div>
-            <div class="skipper-advantages-richtext mt-4 text-muted dark:text-slate-300" set:html={advantage.descriptionHtml} />
-          </article>
-        ))}
-      </div>
-    </WidgetWrapper>
-  )
-}
-
-{
-  carouselItems.length > 0 && (
-    <PageCarousel
-      id="skipper-carousel"
-      title={t('skipper.carousel.title')}
-      subtitle={t('skipper.carousel.sub-title')}
-      tagline={t('skipper.carousel.tagline')}
-      items={carouselItems}
+{skipperAdvantages.length > 0 && (
+  <WidgetWrapper id="features" containerClass="max-w-6xl">
+    <Headline
+      title={t('skipper.highlights.title')}
+      subtitle={t('skipper.highlights.sub-title')}
+      tagline={t('skipper.highlights.tagline')}
     />
-  )
-}
+    <div class="grid gap-x-10 gap-y-14 sm:grid-cols-2">
+      {skipperAdvantages.map((advantage) => (
+        <article class="max-w-xl">
+          <div class="flex items-center gap-4">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+              <Icon name={advantage.icon} class="h-7 w-7" />
+            </div>
+            <h3 class="text-xl font-bold dark:text-white">{advantage.title}</h3>
+          </div>
+          <div
+            class="skipper-advantages-richtext mt-4 text-muted dark:text-slate-300"
+            set:html={advantage.descriptionHtml}
+          />
+        </article>
+      ))}
+    </div>
+  </WidgetWrapper>
+)}
+
+{carouselItems.length > 0 && (
+  <PageCarousel
+    id="skipper-carousel"
+    title={t('skipper.carousel.title')}
+    subtitle={t('skipper.carousel.sub-title')}
+    tagline={t('skipper.carousel.tagline')}
+    items={carouselItems}
+  />
+)}
 
 <div class="mx-auto max-w-6xl px-4 md:px-6">
   <CallToActionBanner
@@ -153,48 +149,47 @@ const skipperAdvantages = skipperAdvantagesEntries
 </div>
 
 <!-- Stats Widget ****************** -->
-{
-  false && (
-    <Stats
-      title={t('skipper.statistics.title')}
-      stats={[
-        { amount: '20K', icon: 'tabler:download' },
-        { amount: '18.5K', icon: 'tabler:users' },
-        { amount: '4.7', icon: 'tabler:user-star' },
-      ]}
-    />
-  )
-}
+{false && (
+  <Stats
+    title={t('skipper.statistics.title')}
+    stats={[
+      { amount: '20K', icon: 'tabler:download' },
+      { amount: '18.5K', icon: 'tabler:users' },
+      { amount: '4.7', icon: 'tabler:user-star' },
+    ]}
+  />
+)}
 
 <!-- FAQs Widget ******************* -->
-{
-  faqs.length > 0 && (
-    <FAQs
-      title={t('skipper.faq.title')}
-      subtitle={t('skipper.faq.sub-title')}
-      tagline={t('skipper.faq.tagline')}
-      classes={{ container: 'max-w-6xl' }}
-      items={faqs}
-    />
-  )
-}
+{faqs.length > 0 && (
+  <FAQs
+    title={t('skipper.faq.title')}
+    subtitle={t('skipper.faq.sub-title')}
+    tagline={t('skipper.faq.tagline')}
+    classes={{ container: 'max-w-6xl' }}
+    items={faqs}
+  />
+)}
 
 <!-- CallToAction Widget *********** -->
 
-{ false && (
-<CallToAction id="download" title={t('skipper.call-to-action.title')} subtitle={t('skipper.call-to-action.sub-title')}>
-  <div slot="actions" class="flex max-w-sm gap-4">
-    <Button variant="link" href={appStoreDownloadLink}>
-      <Image src={appStoreImg} alt="App Store Image" width={200} />
-    </Button>
+{false && (
+  <CallToAction
+    id="download"
+    title={t('skipper.call-to-action.title')}
+    subtitle={t('skipper.call-to-action.sub-title')}
+  >
+    <div slot="actions" class="flex max-w-sm gap-4">
+      <Button variant="link" href={appStoreDownloadLink}>
+        <Image src={appStoreImg} alt="App Store Image" width={200} />
+      </Button>
 
-    <Button variant="link" href={googlePlayDownloadLink}>
-      <Image src={googlePlayImg} alt="Google Play Image" width={200} />
-    </Button>
-  </div>
-</CallToAction>
+      <Button variant="link" href={googlePlayDownloadLink}>
+        <Image src={googlePlayImg} alt="Google Play Image" width={200} />
+      </Button>
+    </div>
+  </CallToAction>
 )}
-
 
 <style>
   .skipper-advantages-richtext :global(p) {

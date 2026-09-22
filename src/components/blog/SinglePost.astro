@@ -26,99 +26,84 @@ const faqHeading = ui[post.lang as keyof typeof ui]?.['skipper.faq.tagline'] ?? 
 <section class="py-8 sm:py-16 lg:py-20 mx-auto">
   <article>
     <header
-      class={post.image
-        ? 'intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade'
-        : 'intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade'}
+      class={
+        post.image
+          ? 'intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade'
+          : 'intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade'
+      }
     >
       <div class="flex justify-between flex-col sm:flex-row max-w-3xl mx-auto mt-0 mb-2 px-4 sm:px-6 sm:items-center">
         <p>
-          <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-          <time datetime={String(post.publishDate)} class="inline-block">{getFormattedDate(post.publishDate)}</time>
-          {
-            post.author && (
-              <>
-                {' '}
-                · <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-                <span class="inline-block">{post.author}</span>
-              </>
-            )
-          }
-          {
-            post.category && (
-              <>
-                {' '}
-                ·{' '}
-                <a class="hover:underline inline-block" href={getPermalink(post.category.slug, 'category')}>
-                  {post.category.title}
-                </a>
-              </>
-            )
-          }
-          {
-            post.readingTime && (
-              <>
-                &nbsp;· <span>{post.readingTime}</span> min read
-              </>
-            )
-          }
+          <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />{' '}
+          <time datetime={String(post.publishDate)} class="inline-block">
+            {getFormattedDate(post.publishDate)}
+          </time>
+          {post.author && (
+            <>
+              {' '}
+              &middot; <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
+              <span class="inline-block">{post.author}</span>
+            </>
+          )}
+          {post.category && (
+            <>
+              {' '}
+              &middot;{' '}
+              <a class="hover:underline inline-block" href={getPermalink(post.category.slug, 'category')}>
+                {post.category.title}
+              </a>
+            </>
+          )}
+          {post.readingTime && (
+            <>
+              &nbsp;&middot; <span>{post.readingTime}</span> min read
+            </>
+          )}
         </p>
       </div>
 
-      <h1
-        class="px-4 sm:px-6 max-w-3xl mx-auto text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading"
-      >
+      <h1 class="px-4 sm:px-6 max-w-3xl mx-auto text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading">
         {post.title}
       </h1>
-      <p
-        class="max-w-3xl mx-auto mt-4 mb-8 px-4 sm:px-6 text-xl md:text-2xl text-muted dark:text-slate-400 text-justify"
-      >
+      <p class="max-w-3xl mx-auto mt-4 mb-8 px-4 sm:px-6 text-xl md:text-2xl text-muted dark:text-slate-400 text-justify">
         {post.excerpt}
       </p>
 
-      {
-        post.image ? (
-          <Image
-            src={post.image}
-            class="max-w-full lg:max-w-[900px] mx-auto mb-6 sm:rounded-md bg-gray-400 dark:bg-slate-700"
-            widths={[400, 900]}
-            sizes="(max-width: 900px) 400px, 900px"
-            alt={post?.excerpt || ''}
-            width={900}
-            height={506}
-            loading="eager"
-            decoding="async"
-          />
-        ) : (
-          <div class="max-w-3xl mx-auto px-4 sm:px-6">
-            <div class="border-t dark:border-slate-700" />
-          </div>
-        )
-      }
+      {post.image ? (
+        <Image
+          src={post.image}
+          class="max-w-full lg:max-w-[900px] mx-auto mb-6 sm:rounded-md bg-gray-400 dark:bg-slate-700"
+          widths={[400, 900]}
+          sizes="(max-width: 900px) 400px, 900px"
+          alt={post?.excerpt || ''}
+          width={900}
+          height={506}
+          loading="eager"
+          decoding="async"
+        />
+      ) : (
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+          <div class="border-t dark:border-slate-700" />
+        </div>
+      )}
     </header>
     <div class="mx-auto px-4 sm:px-6 max-w-7xl">
-      <div class="grid lg:grid-cols-[1fr_theme(width.64)] gap-8 lg:gap-12">
+      <div class="grid lg:grid-cols-[1fr_16rem] gap-8 lg:gap-12">
         <div class="min-w-0 order-2 lg:order-1">
-          <div
-            class="markdown-content max-w-3xl mx-auto sm:px-2 mt-8"
-          >
+          <div class="markdown-content max-w-3xl mx-auto sm:px-2 mt-8">
             <slot />
           </div>
-          {
-            post.faq && post.faq.length > 0 && (
-              <div class="w-full max-w-3xl mx-auto sm:px-2 mt-10">
-                <h2
-                  id="faq"
-                  class="text-2xl font-bold tracking-tight font-heading dark:text-white mb-4 scroll-mt-[80px]"
-                >
-                  {faqHeading}
-                </h2>
-                <Accordion
-                  items={post.faq.map(({ question, answer }) => ({ title: question, description: answer }))}
-                  classes={{ container: 'w-full gap-y-2' }}
-                />
-              </div>
-            )
-          }
+          {post.faq && post.faq.length > 0 && (
+            <div class="w-full max-w-3xl mx-auto sm:px-2 mt-10">
+              <h2 id="faq" class="text-2xl font-bold tracking-tight font-heading dark:text-white mb-4 scroll-mt-[80px]">
+                {faqHeading}
+              </h2>
+              <Accordion
+                items={post.faq.map(({ question, answer }) => ({ title: question, description: answer }))}
+                classes={{ container: 'w-full gap-y-2' }}
+              />
+            </div>
+          )}
         </div>
         <aside class="order-1 lg:order-2 lg:sticky lg:top-24 lg:self-start mt-6 lg:mt-0">
           <TableOfContents post={post} />

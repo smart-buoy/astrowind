@@ -1,53 +1,144 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
+/* Same specificity as Tailwind v3's class-based dark mode (`.dark .dark\:x`), so it ties with (and, by order, beats) our overrides below */
+@custom-variant dark (&:is(.dark *));
+
+@custom-variant intersect (&:not([no-intersect]));
+
+@theme {
+  --color-primary: var(--aw-color-primary);
+  --color-secondary: var(--aw-color-secondary);
+  --color-accent: var(--aw-color-accent);
+  --color-default: var(--aw-color-text-default);
+  --color-muted: var(--aw-color-text-muted);
+
+  --font-sans:
+    var(--aw-font-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif: var(--aw-font-serif, ui-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-heading:
+    var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+
+  /*
+    Tailwind v3 used fixed line-heights per text size; v4 uses ratios that shrink when the font size is overridden
+    (e.g. `text-xl lg:text-[0.9375rem]`). Keep the v3 values so the layout stays identical.
+  */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+
+  --animate-fade: fadeInUp 0.6s both;
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/*
+  Tailwind v4 changed a few defaults. Keep the v3 behaviour so the design stays identical:
+  - default border colour was gray-200 (v4: currentColor)
+  - buttons had a pointer cursor (v4: default)
+  - placeholder colour was gray-400 (v4: 50% of the text colour)
+  - <dialog> was centered by the browser (v4's reset zeroes margins)
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  /* v4's reset removes the browser's `margin: auto`, which centers <dialog> modals (e.g. newsletter) */
+  dialog {
+    margin: auto;
+  }
+}
+
+@utility bg-page {
+  background-color: var(--aw-color-bg-page);
+}
+
+@utility bg-dark {
+  background-color: var(--aw-color-bg-page-dark);
+}
+
+@utility bg-light {
+  background-color: var(--aw-color-bg-page);
+}
+
+@utility text-page {
+  color: var(--aw-color-text-page);
+}
+
+@utility text-muted {
+  color: var(--aw-color-text-muted);
+}
+
+/* :where() keeps these at the specificity of the plain utilities they override, so `dark:text-*` classes still win */
 @layer utilities {
-  .bg-page {
-    background-color: var(--aw-color-bg-page);
-  }
-  .bg-dark {
-    background-color: var(--aw-color-bg-page-dark);
-  }
-  .bg-light {
-    background-color: var(--aw-color-bg-page);
-  }
-  .text-page {
-    color: var(--aw-color-text-page);
-  }
-  .text-muted {
-    color: var(--aw-color-text-muted);
-  }
-
-  .dark .text-primary {
+  :where(.dark) .text-primary {
     color: var(--aw-color-primary-text);
   }
 
-  .dark .hover\:text-primary:hover {
+  /* Tailwind v3 also generated this variant of the rule above, so `dark:text-primary` uses the lighter dark-mode blue */
+  .dark .dark\:text-primary {
     color: var(--aw-color-primary-text);
   }
 
-  .dark [class~='[&_a]:text-primary'] a,
-  .dark [class~='hover:[&_a]:text-primary/80']:hover a {
+  :where(.dark) .hover\:text-primary:hover {
+    color: var(--aw-color-primary-text);
+  }
+
+  :where(.dark) [class~='[&_a]:text-primary'] a,
+  :where(.dark) [class~='hover:[&_a]:text-primary/80']:hover a {
     color: var(--aw-color-primary-text);
   }
 }
 
-@layer components {
-  .btn {
-    @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
-  }
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+}
 
-  .btn-primary {
-    @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
-  }
+@utility btn-primary {
+  @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+}
 
-  .btn-secondary {
-    @apply btn;
-  }
+@utility btn-secondary {
+  @apply btn;
+}
 
-  .btn-tertiary {
-    @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
+@utility btn-tertiary {
+  @apply btn border-none shadow-none hover:text-gray-900 dark:hover:text-white;
+  /* set explicitly: v4 sorts @apply'd utilities, so `text-muted` here could lose against btn's `text-page` */
+  color: var(--aw-color-text-muted);
+
+  @variant dark {
+    color: var(--color-gray-400);
   }
 }
 

@@ -7,7 +7,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOCALES_DIR = path.join(__dirname, '..', 'src', 'i18n', 'locales');
@@ -30,9 +30,8 @@ function flattenKeys(obj, prefix = '') {
 async function loadLocale(lang) {
   const filePath = path.join(LOCALES_DIR, `${lang}.yml`);
   const raw = await readFile(filePath, 'utf8');
-  const data = yaml.load(raw);
-  const nested =
-    data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+  const data = load(raw);
+  const nested = data && typeof data === 'object' && !Array.isArray(data) ? data : {};
   return flattenKeys(nested);
 }
 
@@ -43,9 +42,7 @@ function getMissingKeys(baseKeys, localeKeys) {
 
 async function main() {
   const files = await readdir(LOCALES_DIR);
-  const locales = files
-    .filter((f) => f.endsWith('.yml'))
-    .map((f) => path.basename(f, '.yml'));
+  const locales = files.filter((f) => f.endsWith('.yml')).map((f) => path.basename(f, '.yml'));
 
   if (locales.length === 0) {
     console.error('No locale YAML files found in', LOCALES_DIR);

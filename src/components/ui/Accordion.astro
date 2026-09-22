@@ -1,18 +1,34 @@
 ---
 import { twMerge } from 'tailwind-merge';
+import type { Item } from '~/types';
 
-interface Item {
-  title: string;
-  description: string;
+export interface Props {
+  items?: Item[];
+  classes?: {
+    container?: string;
+    item?: string;
+    title?: string;
+    description?: string;
+  };
+  keepOneOpen?: boolean;
+  singleOpen?: boolean;
+  openFirstItemByDefault?: boolean;
 }
 
-const { items = [], classes = {}, keepOneOpen = false, singleOpen = false, openFirstItemByDefault = false } = Astro.props;
+const {
+  items = [],
+  classes = {},
+  keepOneOpen = false,
+  singleOpen = false,
+  openFirstItemByDefault = false,
+} = Astro.props;
 
 const baseContainerClass = 'rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden';
 const {
   container: containerClass = '',
   item: itemClass = 'group border-b border-gray-200 dark:border-gray-700 last:border-b-0',
-  title: titleClass = 'cursor-pointer list-none px-4 py-3 text-xl font-bold tracking-tight dark:text-white sm:text-xl flex items-center justify-between gap-2 hover:bg-gray-50 dark:hover:bg-gray-800/50 [&::-webkit-details-marker]:hidden',
+  title:
+    titleClass = 'cursor-pointer list-none px-4 py-3 text-xl font-bold tracking-tight dark:text-white sm:text-xl flex items-center justify-between gap-2 hover:bg-gray-50 dark:hover:bg-gray-800/50 [&::-webkit-details-marker]:hidden',
   description: descriptionClass = 'px-4 pt-2 pb-5 text-muted',
 } = classes;
 const mergedContainerClass = twMerge(baseContainerClass, containerClass);
@@ -36,7 +52,12 @@ const accordionGroupName = `accordion-${Math.random().toString(36).slice(2, 10)}
         >
           <summary class={titleClass}>
             <span>{item.title}</span>
-            <span class="accordion-chevron flex-shrink-0 text-primary transition-transform duration-200 ease-out group-open:rotate-90" aria-hidden="true">▶</span>
+            <span
+              class="accordion-chevron shrink-0 text-primary transition-transform duration-200 ease-out group-open:rotate-90"
+              aria-hidden="true"
+            >
+              ▶
+            </span>
           </summary>
           <div class="accordion-content">
             <div class={`accordion-content-inner ${descriptionClass}`} set:html={item.description} />
@@ -74,25 +95,29 @@ const accordionGroupName = `accordion-${Math.random().toString(36).slice(2, 10)}
           if (!initiallyOpen && accordionItems[0]) accordionItems[0].open = true;
         }
 
-        accordion.addEventListener('toggle', function (event) {
-          var details = event.target;
-          if (!(details instanceof HTMLDetailsElement)) return;
-          if (!details.matches('[data-accordion-item]')) return;
+        accordion.addEventListener(
+          'toggle',
+          function (event) {
+            var details = event.target;
+            if (!(details instanceof HTMLDetailsElement)) return;
+            if (!details.matches('[data-accordion-item]')) return;
 
-          if (details.open && singleOpen) {
-            accordionItems.forEach(function (other) {
-              if (other !== details) other.open = false;
-            });
-            return;
-          }
+            if (details.open && singleOpen) {
+              accordionItems.forEach(function (other) {
+                if (other !== details) other.open = false;
+              });
+              return;
+            }
 
-          if (keepOneOpen) {
-            var hasOpenItem = Array.from(accordionItems).some(function (other) {
-              return other.open;
-            });
-            if (!hasOpenItem) details.open = true;
-          }
-        }, true);
+            if (keepOneOpen) {
+              var hasOpenItem = Array.from(accordionItems).some(function (other) {
+                return other.open;
+              });
+              if (!hasOpenItem) details.open = true;
+            }
+          },
+          true
+        );
       });
     </script>
   </>

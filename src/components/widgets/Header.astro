@@ -59,8 +59,8 @@ const t = useTranslations(lang);
     { sticky: isSticky, relative: !isSticky, dark: isDark },
     'top-0 z-40 flex-none mx-auto w-full border-b border-gray-50/0 transition-[opacity] ease-in-out',
   ]}
-  {...isSticky ? { 'data-aw-sticky-header': true } : {}}
-  {...id ? { id } : {}}
+  {...(isSticky ? { 'data-aw-sticky-header': true } : {})}
+  {...(id ? { id } : {})}
 >
   <div class="absolute inset-0"></div>
   <div
@@ -89,51 +89,52 @@ const t = useTranslations(lang);
       class="items-center w-full lg:w-auto hidden lg:flex lg:min-w-0 lg:justify-center text-default overflow-y-auto overflow-x-hidden lg:overflow-visible"
       aria-label="Main navigation"
     >
-      <ul
-        class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-[0.9375rem] tracking-[0.01rem] font-medium lg:justify-center border-t border-gray-200 dark:border-gray-700 lg:border-t-0"
-      >
-        {
-          links.map(({ text, href, links }) => (
-            <li class:list={[links?.length ? 'dropdown' : '', 'border-b border-gray-200 dark:border-gray-700 lg:border-b-0 last:border-b-0']}>
-              {links?.length ? (
-                <>
-                  <button
-                    type="button"
-                    class="hover:text-link dark:hover:text-white px-4 py-3 lg:px-3 lg:py-2.5 flex items-center whitespace-nowrap"
-                  >
-                    {t('nav.' + text)}{' '}
-                    <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden lg:inline" />
-                  </button>
-                  <ul class="dropdown-menu lg:backdrop-blur-md dark:lg:bg-dark rounded lg:absolute pl-4 lg:pl-0 lg:hidden font-medium lg:bg-white/90 lg:min-w-[200px] drop-shadow-xl">
-                    {links.map(({ text: text2, href: href2 }) => (
-                      <li>
-                        <a
-                          class:list={[
-                            'first:rounded-t last:rounded-b lg:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
-                            { 'aw-link-active': href2 === currentPath },
-                          ]}
-                          href={translatePath(href2, lang)}
-                        >
-                          {t('nav.' + text2)}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <a
-                  class:list={[
-                    'hover:text-link dark:hover:text-white px-4 py-3 lg:px-3 lg:py-2.5 flex items-center whitespace-nowrap',
-                    { 'aw-link-active': href === currentPath },
-                  ]}
-                  href={translatePath(href, lang)}
+      <ul class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-[0.9375rem] tracking-[0.01rem] font-medium lg:justify-center border-t border-gray-200 dark:border-gray-700 lg:border-t-0">
+        {links.map(({ text, href, links }) => (
+          <li
+            class:list={[
+              links?.length ? 'dropdown' : '',
+              'border-b border-gray-200 dark:border-gray-700 lg:border-b-0 last:border-b-0',
+            ]}
+          >
+            {links?.length ? (
+              <>
+                <button
+                  type="button"
+                  class="hover:text-link dark:hover:text-white px-4 py-3 lg:px-3 lg:py-2.5 flex items-center whitespace-nowrap"
                 >
-                  {t('nav.' + text)}
-                </a>
-              )}
-            </li>
-          ))
-        }
+                  {t('nav.' + text)}{' '}
+                  <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden lg:inline" />
+                </button>
+                <ul class="dropdown-menu lg:backdrop-blur-md dark:lg:bg-dark rounded-sm lg:absolute pl-4 lg:pl-0 lg:hidden font-medium lg:bg-white/90 lg:min-w-[200px] drop-shadow-xl">
+                  {links.map(({ text: text2, href: href2 }) => (
+                    <li>
+                      <a
+                        class:list={[
+                          'first:rounded-t last:rounded-b lg:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
+                          { 'aw-link-active': href2 === currentPath },
+                        ]}
+                        href={translatePath(href2, lang)}
+                      >
+                        {t('nav.' + text2)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a
+                class:list={[
+                  'hover:text-link dark:hover:text-white px-4 py-3 lg:px-3 lg:py-2.5 flex items-center whitespace-nowrap',
+                  { 'aw-link-active': href === currentPath },
+                ]}
+                href={translatePath(href, lang)}
+              >
+                {t('nav.' + text)}
+              </a>
+            )}
+          </li>
+        ))}
       </ul>
     </nav>
     <div
@@ -145,29 +146,25 @@ const t = useTranslations(lang);
       <div class="items-center flex justify-between w-full lg:w-auto">
         <div class="flex">
           {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 lg:w-5 lg:h-5" />}
-          {
-            showRssFeed && (
-              <a
-                class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
-                aria-label="RSS Feed"
-                href={getAsset('/rss.xml')}
-              >
-                <Icon name="tabler:rss" class="w-5 h-5" />
-              </a>
-            )
-          }
+          {showRssFeed && (
+            <a
+              class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-hidden focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+              aria-label="RSS Feed"
+              href={getAsset('/rss.xml')}
+            >
+              <Icon name="tabler:rss" class="w-5 h-5" />
+            </a>
+          )}
         </div>
-        {
-          actions?.length ? (
-            <span class="ml-4 rtl:ml-0 rtl:mr-4">
-              {actions.map((btnProps) => (
-                <Button {...btnProps} class="ml-2 py-2.5 px-5.5 lg:px-6 font-semibold shadow-none text-sm w-auto" />
-              ))}
-            </span>
-          ) : (
-            ''
-          )
-        }
+        {actions?.length ? (
+          <span class="ml-4 rtl:ml-0 rtl:mr-4">
+            {actions.map((btnProps) => (
+              <Button {...btnProps} class="ml-2 py-2.5 px-5.5 lg:px-6 font-semibold shadow-none text-sm w-auto" />
+            ))}
+          </span>
+        ) : (
+          ''
+        )}
         <LanguagePicker />
       </div>
     </div>
