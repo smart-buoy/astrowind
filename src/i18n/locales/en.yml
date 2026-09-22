@@ -1,101 +1,101 @@
 # Navigation
 nav:
-  the-buoy: "The Buoy"
-  skipper: "For Skippers"
-  operator: "For Owners"
-  company: "Company"
-  about: "About Us"
-  team: "Team"
-  blog: "Blog"
-  product: "Product"
-  support: "Support"
-  contact: "Contact"
-  legal-notice: "Legal Notice"
-  privacy: "Privacy Policy"
-  terms: "Terms and Conditions"
-  cookie-settings: "Cookie Settings"
-  sdg: "SDG"
+  the-buoy: 'The Buoy'
+  skipper: 'For Skippers'
+  operator: 'For Owners'
+  company: 'Company'
+  about: 'About Us'
+  team: 'Team'
+  blog: 'Blog'
+  product: 'Product'
+  support: 'Support'
+  contact: 'Contact'
+  legal-notice: 'Legal Notice'
+  privacy: 'Privacy Policy'
+  terms: 'Terms and Conditions'
+  cookie-settings: 'Cookie Settings'
+  sdg: 'SDG'
 
 # Shared call-to-action banner
 shared-cta:
-  heading: "Stay up to date"
+  heading: 'Stay up to date'
 
 newsletter-modal:
-  title: "You don’t want to miss the first wave?"
-  intro: "Sign up for our newsletter! Be the first to know when sales and bookings start, and get updates on features, events, and sustainable buoy solutions."
-  close-label: "Close newsletter dialog"
-  email-label: "Email"
-  submit-button: "Subscribe to newsletter"
+  title: 'You don’t want to miss the first wave?'
+  intro: 'Sign up for our newsletter! Be the first to know when sales and bookings start, and get updates on features, events, and sustainable buoy solutions.'
+  close-label: 'Close newsletter dialog'
+  email-label: 'Email'
+  submit-button: 'Subscribe to newsletter'
 
 # Skipper section
 skipper:
   hero:
-    tagline: "Skipper App"
-    headline: "No calls. No chaos. Just relax."
-    subtitle: "More relaxed on the water with the SmartBuoy app."
+    tagline: 'Skipper App'
+    headline: 'No calls. No chaos. Just relax.'
+    subtitle: 'More relaxed on the water with the SmartBuoy app.'
   cta:
-    button: "Stay up to date"
-    banner-button: "Contact us"
+    button: 'Stay up to date'
+    banner-button: 'Contact us'
   video:
-    title: "SmartBuoy in action"
+    title: 'SmartBuoy in action'
   highlights:
-    title: "Our Advantages"
-    sub-title: "SmartBuoy offers skippers an innovative, sustainable and user-friendly way to operate their boats more efficiently - while actively contributing to environmental protection."
-    tagline: "Advantages"
+    title: 'Our Advantages'
+    sub-title: 'SmartBuoy offers skippers an innovative, sustainable and user-friendly way to operate their boats more efficiently - while actively contributing to environmental protection.'
+    tagline: 'Advantages'
   carousel:
-    title: "See SmartBuoy in Action"
-    sub-title: "A quick overview of what skippers get with SmartBuoy."
-    tagline: "Features"
+    title: 'See SmartBuoy in Action'
+    sub-title: 'A quick overview of what skippers get with SmartBuoy.'
+    tagline: 'Features'
   features:
-    title: "Our Solution for Skippers"
-    sub-title: "SmartBuoy offers a variety of innovative features, including real-time information, flexible reservation adjustments and data analysis to optimize your boat trips."
-    tagline: "Features"
+    title: 'Our Solution for Skippers'
+    sub-title: 'SmartBuoy offers a variety of innovative features, including real-time information, flexible reservation adjustments and data analysis to optimize your boat trips.'
+    tagline: 'Features'
   statistics:
-    title: "Statistics of our app"
+    title: 'Statistics of our app'
   testimonials:
-    title: "What Our Users Say"
+    title: 'What Our Users Say'
   faq:
-    title: "Frequently Asked Questions"
-    sub-title: "Here are some frequently asked questions about our solution for skippers."
-    tagline: "FAQ"
+    title: 'Frequently Asked Questions'
+    sub-title: 'Here are some frequently asked questions about our solution for skippers.'
+    tagline: 'FAQ'
   call-to-action:
-    title: "Download the App"
-    sub-title: "Get started today and experience the benefits of our solution for skippers."
+    title: 'Download the App'
+    sub-title: 'Get started today and experience the benefits of our solution for skippers.'
 
 # Environment impact
 environment-impact:
-  tagline: "Impact"
-  title: "Sustainable impact in real numbers"
-  subtitle: "Grounded in the latest SmartBuoy network insights."
+  tagline: 'Impact'
+  title: 'Sustainable impact in real numbers'
+  subtitle: 'Grounded in the latest SmartBuoy network insights.'
   metrics:
-    co2: "kg of CO₂ emissions avoided thanks to faster bookings."
-    fuel: "liters of fuel saved while searching for free buoys."
-    fuel-unit: "L"
-    seabed: "square meters of sea ground spared from anchoring."
-    microplastic: "kg of micro plastic kept out of the ocean thanks to longer-lasting buoys."
-    microplastic-unit: "kg"
-  footnote: "SmartBuoy bookings and resilient buoys are already making waves for the ocean."
-  unavailable: "Live environmental statistics are temporarily unavailable. Check back soon to see how SmartBuoy keeps the oceans cleaner."
+    co2: 'kg of CO₂ emissions avoided thanks to faster bookings.'
+    fuel: 'liters of fuel saved while searching for free buoys.'
+    fuel-unit: 'L'
+    seabed: 'square meters of sea ground spared from anchoring.'
+    microplastic: 'kg of micro plastic kept out of the ocean thanks to longer-lasting buoys.'
+    microplastic-unit: 'kg'
+  footnote: 'SmartBuoy bookings and resilient buoys are already making waves for the ocean.'
+  unavailable: 'Live environmental statistics are temporarily unavailable. Check back soon to see how SmartBuoy keeps the oceans cleaner.'
 
 # Buoy section (The Buoy product page)
 buoy:
   hero:
-    tagline: "The Buoy"
-    title: "The Smart Buoy"
-    subtitle: "Digital reservations. Reliable technology. Protection for nature."
+    tagline: 'The Buoy'
+    title: 'The Smart Buoy'
+    subtitle: 'Digital reservations. Reliable technology. Protection for nature.'
   cta:
-    button: "Stay up to date"
-    banner-button: "Contact us"
+    button: 'Stay up to date'
+    banner-button: 'Contact us'
   newsletter-modal:
-    intro: "Sign up for our newsletter! Be the first to know when sales and bookings start, and get updates on features, events, and sustainable buoy solutions."
-    close-label: "Close newsletter dialog"
-    email-label: "Email"
-    disclaimer: "By submitting this form, you confirm that you agree to the collection of your personal data."
+    intro: 'Sign up for our newsletter! Be the first to know when sales and bookings start, and get updates on features, events, and sustainable buoy solutions.'
+    close-label: 'Close newsletter dialog'
+    email-label: 'Email'
+    disclaimer: 'By submitting this form, you confirm that you agree to the collection of your personal data.'
     hint: "You can revoke your consent at any time - the easiest way is to send the revocation to <a href='mailto:office@smartbuoy.eu'>office@smartbuoy.eu</a>. Revoking consent does not affect the lawfulness of processing carried out before the revocation. You can find more details in our <a href='{privacyUrl}'>Privacy Policy</a>."
-    submit-button: "Subscribe to newsletter"
+    submit-button: 'Subscribe to newsletter'
   tech:
-    title: "Technical specifications"
-    subtitle: "The key technical specifications of the SmartBuoy buoy at a glance."
+    title: 'Technical specifications'
+    subtitle: 'The key technical specifications of the SmartBuoy buoy at a glance.'
     content: |-
       **Housing material:** CFRP & GRP
       **Corrosion protection:** Seawater-resistant components from yacht engineering
@@ -116,7 +116,7 @@ buoy:
       - TCKT Wels (weathering test, dynamic testing, pressure testing)
       - CE marking
   ecology:
-    title: "Sustainability & Ecology"
+    title: 'Sustainability & Ecology'
     content: |-
       Protecting coastlines is a core mission of SmartBuoy.
       Through digital booking and clear occupancy management, we reduce unnecessary searching and boat movements on the water - saving fuel and lowering CO₂ emissions.
@@ -131,121 +131,126 @@ buoy:
 
       SmartBuoy delivers technology that not only works - but takes responsibility.
   carousel:
-    title: "Why SmartBuoy"
-    subtitle: "SmartBuoy combines reliable technology and smart digital control to make mooring safer, simpler, and more efficient."
-    tagline: "Features"
+    title: 'Why SmartBuoy'
+    subtitle: 'SmartBuoy combines reliable technology and smart digital control to make mooring safer, simpler, and more efficient.'
+    tagline: 'Features'
   download:
-    title: "Downloads"
-    subtitle: "User guides, certificates, and other documents."
+    title: 'Downloads'
+    subtitle: 'User guides, certificates, and other documents.'
   faq:
-    title: "Frequently Asked Questions"
-    sub-title: "Here are some frequently asked questions about the SmartBuoy hardware."
-    tagline: "FAQ"
+    title: 'Frequently Asked Questions'
+    sub-title: 'Here are some frequently asked questions about the SmartBuoy hardware.'
+    tagline: 'FAQ'
 
 # Operator section
 operator:
   hero:
-    tagline: "Operator Dashboard"
-    title: "Manage your buoys in one dashboard"
-    sub-title: "Monitor occupancy in real time and optimize revenue with less effort."
-    get-started: "Get Started"
-    learn-more: "Learn More"
+    tagline: 'Operator Dashboard'
+    title: 'Manage your buoys in one dashboard'
+    sub-title: 'Monitor occupancy in real time and optimize revenue with less effort.'
+    get-started: 'Get Started'
+    learn-more: 'Learn More'
   cta:
-    button: "Stay up to date"
-    banner-button: "Contact us"
+    button: 'Stay up to date'
+    banner-button: 'Contact us'
   video:
   highlights:
-    title: "Our benefits"
-    sub-title: "SmartBuoy offers operators a holistic, user-friendly and sustainable option that allows them to manage their buoys more efficiently and effectively."
-    tagline: "Benefits"
+    title: 'Our benefits'
+    sub-title: 'SmartBuoy offers operators a holistic, user-friendly and sustainable option that allows them to manage their buoys more efficiently and effectively.'
+    tagline: 'Benefits'
   carousel:
-    title: "Built for Operators"
-    sub-title: "Core capabilities for efficient buoy field operations."
-    tagline: "Features"
+    title: 'Built for Operators'
+    sub-title: 'Core capabilities for efficient buoy field operations.'
+    tagline: 'Features'
   use-cases:
-    title: "Our Use Cases"
-    sub-title: "The SmartBuoy solution offers buoy field operators a variety of use cases that enable efficient management, proactive maintenance management and improved customer retention."
-    tagline: "Use Cases"
+    title: 'Our Use Cases'
+    sub-title: 'The SmartBuoy solution offers buoy field operators a variety of use cases that enable efficient management, proactive maintenance management and improved customer retention.'
+    tagline: 'Use Cases'
   testimonials:
-    title: "What Our Users Say"
+    title: 'What Our Users Say'
   faq:
-    title: "Frequently Asked Questions"
-    sub-title: "Here are some frequently asked questions about our solution for skippers."
-    tagline: "FAQ"
+    title: 'Frequently Asked Questions'
+    sub-title: 'Here are some frequently asked questions about our solution for skippers.'
+    tagline: 'FAQ'
 
 # About Us
 about:
   hero:
-    tagline: "About Us"
-    title: "SmartBuoy"
-    subtitle: "Who we are"
+    tagline: 'About Us'
+    title: 'SmartBuoy'
+    subtitle: 'Who we are'
   cta:
-    button: "Stay up to date"
-    banner-button: "Contact us"
+    button: 'Stay up to date'
+    banner-button: 'Contact us'
   intro:
     paragraph1: "**SmartBuoy develops smart buoys to make mooring safer, more convenient, and environmentally responsible.** We are skippers, engineers, and entrepreneurs united by one shared belief:\nTechnology should make life on the water easier — not more complicated. And it should protect nature, not put additional strain on it."
-    subheadline: "Smart buoys for skippers, by skippers."
+    subheadline: 'Smart buoys for skippers, by skippers.'
   story:
-    title: "How it all began"
+    title: 'How it all began'
     paragraph1: "SmartBuoy was founded in 2023 by Michael, Georg and Jakob.\nThe idea didn’t come from out of an office, it was born during a private boating trip."
     paragraph2: "Our founders, Michi and Georg, the managing director of a yacht-building company, faced an everyday problem:\nNot being able to moor where you actually want to, but only where a buoy happens to still be available.\n\nInstead of a relaxed evening at a favorite restaurant, it meant:"
-    bullets: "unnecessary searching for a free buoy|extra trips on the water|wasted fuel|stress at the end of what should have been a beautiful day|intransparent costs"
+    bullets: 'unnecessary searching for a free buoy|extra trips on the water|wasted fuel|stress at the end of what should have been a beautiful day|intransparent costs'
     conclusion: "Out of that frustration came a simple question:\nWhy isn’t there a predictable, fair, and sustainable solution for buoy moorings?\n\nThe answer is SmartBuoy."
   timeline:
-    title: "From Concept to Buoy"
-    subtitle: "SmartBuoy is the result of years of development, testing and learning cycles. Step by step from idea to market-ready solution."
+    title: 'From Concept to Buoy'
+    subtitle: 'SmartBuoy is the result of years of development, testing and learning cycles. Step by step from idea to market-ready solution.'
   values:
-    tagline: "VALUES"
-    title: "What we stand for"
-    subtitle: "Our values are more than a marketing promise. They guide decisions in the product, within the team, and in how we work with partners."
+    tagline: 'VALUES'
+    title: 'What we stand for'
+    subtitle: 'Our values are more than a marketing promise. They guide decisions in the product, within the team, and in how we work with partners.'
 
 # Team
 team:
-  title: "Our Team"
-  subtitle: "We are a team of passionate sailors, engineers, and entrepreneurs who are dedicated to making the maritime industry more sustainable."
+  title: 'Our Team'
+  subtitle: 'We are a team of passionate sailors, engineers, and entrepreneurs who are dedicated to making the maritime industry more sustainable.'
 
 # Contact
 contact:
   hero:
-    tagline: "Contact"
-    title: "You don’t want to miss the first wave?"
-    image-alt: "SmartBuoy buoy in the water"
+    tagline: 'Contact'
+    title: 'You don’t want to miss the first wave?'
+    image-alt: 'SmartBuoy buoy in the water'
   form:
-    title: "Send us a message!"
-    subtitle: "Take a quick look at our FAQs first - you might already find your answer there. If not, our support team is personally here for you."
-    name-label: "Name"
-    role-label: "Skipper or operator"
-    role-skipper: "Skipper"
-    role-operator: "Operator"
-    email-label: "Email"
-    newsletter-label: "Yes, I want to subscribe to the SmartBuoy newsletter."
-    message-label: "Message"
-    disclaimer: "By submitting this contact form, you confirm that you agree to the collection of your personal data."
+    title: 'Send us a message!'
+    subtitle: 'Take a quick look at our FAQs first - you might already find your answer there. If not, our support team is personally here for you.'
+    name-label: 'Name'
+    role-label: 'Skipper or operator'
+    role-skipper: 'Skipper'
+    role-operator: 'Operator'
+    email-label: 'Email'
+    newsletter-label: 'Yes, I want to subscribe to the SmartBuoy newsletter.'
+    message-label: 'Message'
+    disclaimer: 'By submitting this contact form, you confirm that you agree to the collection of your personal data.'
     disclaimer-hint: "You can revoke your consent at any time - the easiest way is to send the revocation to <a href='mailto:office@smartbuoy.eu'>office@smartbuoy.eu</a>. Revoking consent does not affect the lawfulness of processing carried out before the revocation. You can find more details in our <a href='/privacy'>Privacy Policy</a>."
-    description: "Our support team usually replies within 24 business hours."
-    button: "Send message"
+    description: 'Our support team usually replies within 24 business hours.'
+    button: 'Send message'
+    sending: 'Sending...'
+    success-title: 'Message sent!'
+    success-message: 'Thanks for reaching out. Our support team usually replies within 24 business hours.'
+    success-button: 'Send another message'
+    error-message: 'Something went wrong while sending your message. Please try again or email us directly at contact@smartbuoy.eu.'
   features:
-    title: "We’re happy to help you!"
+    title: 'We’re happy to help you!'
     general-support:
-      title: "General support"
-      description: "Message us if you have questions about your account, website navigation, payments, purchased templates, or using the website."
+      title: 'General support'
+      description: 'Message us if you have questions about your account, website navigation, payments, purchased templates, or using the website.'
     contact-sales:
-      title: "Contact sales"
-      description: "Message us if you have questions about purchases, customization options, licenses, or specific templates."
+      title: 'Contact sales'
+      description: 'Message us if you have questions about purchases, customization options, licenses, or specific templates.'
     technical-support:
-      title: "Technical support"
-      description: "Message us if you run into technical issues like installation, editing, compatibility, or download errors."
-    email: "Email"
-    location: "Location"
+      title: 'Technical support'
+      description: 'Message us if you run into technical issues like installation, editing, compatibility, or download errors.'
+    email: 'Email'
+    location: 'Location'
 
 # Blog
 blog:
-  title: "The Blog"
-  subtitle: "News, tutorials, and updates from SmartBuoy."
-  back-to-blog: "Back to Blog"
-  related-posts: "Related Posts"
-  view-all-posts: "View All Posts"
-  page: "Page"
-  category: "Category"
-  tag: "Tag"
-  posts-by-tag: "Posts by tag"
+  title: 'The Blog'
+  subtitle: 'News, tutorials, and updates from SmartBuoy.'
+  back-to-blog: 'Back to Blog'
+  related-posts: 'Related Posts'
+  view-all-posts: 'View All Posts'
+  page: 'Page'
+  category: 'Category'
+  tag: 'Tag'
+  posts-by-tag: 'Posts by tag'

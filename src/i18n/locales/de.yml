@@ -1,101 +1,101 @@
 # Navigation
 nav:
-  the-buoy: "Die Boje"
-  skipper: "Für Skipper"
-  operator: "Für Betreiber"
-  company: "Unternehmen"
-  about: "Über uns"
-  team: "Team"
-  blog: "Blog"
-  product: "Produkt"
-  support: "Support"
-  contact: "Kontakt"
-  legal-notice: "Impressum"
-  privacy: "Datenschutzerklärung"
-  terms: "AGB"
-  cookie-settings: "Cookie-Einstellungen"
-  sdg: "SDG"
+  the-buoy: 'Die Boje'
+  skipper: 'Für Skipper'
+  operator: 'Für Betreiber'
+  company: 'Unternehmen'
+  about: 'Über uns'
+  team: 'Team'
+  blog: 'Blog'
+  product: 'Produkt'
+  support: 'Support'
+  contact: 'Kontakt'
+  legal-notice: 'Impressum'
+  privacy: 'Datenschutzerklärung'
+  terms: 'AGB'
+  cookie-settings: 'Cookie-Einstellungen'
+  sdg: 'SDG'
 
 # Shared call-to-action banner
 shared-cta:
-  heading: "Bleib auf dem Laufenden"
+  heading: 'Bleib auf dem Laufenden'
 
 newsletter-modal:
-  title: "Du willst die erste Welle nicht verpassen?"
-  intro: "Melde dich für unseren Newsletter an! So erfährst du als Erste/r, wann Verkauf und Buchung starten und bekommst Updates zu Features, Termine und nachhaltigen Bojenlösungen."
-  close-label: "Newsletter-Dialog schließen"
-  email-label: "E-Mail"
-  submit-button: "Newsletter abonnieren"
+  title: 'Du willst die erste Welle nicht verpassen?'
+  intro: 'Melde dich für unseren Newsletter an! So erfährst du als Erste/r, wann Verkauf und Buchung starten und bekommst Updates zu Features, Termine und nachhaltigen Bojenlösungen.'
+  close-label: 'Newsletter-Dialog schließen'
+  email-label: 'E-Mail'
+  submit-button: 'Newsletter abonnieren'
 
 # Skipper section
 skipper:
   hero:
-    tagline: "Skipper App"
-    headline: "Keine Anrufe. Kein Chaos. Einfach anlegen."
-    subtitle: "Mit der SmartBuoy-App entspannter aufs Wasser."
+    tagline: 'Skipper App'
+    headline: 'Keine Anrufe. Kein Chaos. Einfach anlegen.'
+    subtitle: 'Mit der SmartBuoy-App entspannter aufs Wasser.'
   cta:
-    button: "Bleib auf dem Laufenden"
-    banner-button: "Kontakt aufnehmen"
+    button: 'Bleib auf dem Laufenden'
+    banner-button: 'Kontakt aufnehmen'
   video:
-    title: "SmartBuoy im Einsatz"
+    title: 'SmartBuoy im Einsatz'
   highlights:
-    title: "Unsere Vorteile"
-    sub-title: "SmartBuoy bietet Skippern eine innovative, nachhaltige und benutzerfreundliche Möglichkeit, ihre Boote effizienter zu betreiben – und dabei aktiv zum Umweltschutz beizutragen."
-    tagline: "Vorteile"
+    title: 'Unsere Vorteile'
+    sub-title: 'SmartBuoy bietet Skippern eine innovative, nachhaltige und benutzerfreundliche Möglichkeit, ihre Boote effizienter zu betreiben – und dabei aktiv zum Umweltschutz beizutragen.'
+    tagline: 'Vorteile'
   carousel:
-    title: "SmartBuoy im Einsatz"
-    sub-title: "Ein kompakter Überblick, was Skipper mit SmartBuoy erhalten."
-    tagline: "Features"
+    title: 'SmartBuoy im Einsatz'
+    sub-title: 'Ein kompakter Überblick, was Skipper mit SmartBuoy erhalten.'
+    tagline: 'Features'
   features:
-    title: "Unsere Lösung für Skipper"
-    sub-title: "SmartBuoy bietet eine Vielzahl von innovativen Features, darunter Echtzeitinformationen, flexible Reservierungsanpassungen und Datenanalysen, um deine Bootsfahrten optimal zu gestalten."
-    tagline: "Features"
+    title: 'Unsere Lösung für Skipper'
+    sub-title: 'SmartBuoy bietet eine Vielzahl von innovativen Features, darunter Echtzeitinformationen, flexible Reservierungsanpassungen und Datenanalysen, um deine Bootsfahrten optimal zu gestalten.'
+    tagline: 'Features'
   statistics:
-    title: "Statistiken unserer App"
+    title: 'Statistiken unserer App'
   testimonials:
-    title: "Was unsere Kunden sagen"
+    title: 'Was unsere Kunden sagen'
   faq:
-    title: "Häufig gestellte Fragen"
-    sub-title: "Hier sind einige häufig gestellte Fragen zu unserer Lösung für Skipper."
-    tagline: "FAQ"
+    title: 'Häufig gestellte Fragen'
+    sub-title: 'Hier sind einige häufig gestellte Fragen zu unserer Lösung für Skipper.'
+    tagline: 'FAQ'
   call-to-action:
-    title: "App herunterladen"
-    sub-title: "Starten Sie noch heute und erleben Sie die Vorteile unserer Lösung für Skipper."
+    title: 'App herunterladen'
+    sub-title: 'Starten Sie noch heute und erleben Sie die Vorteile unserer Lösung für Skipper.'
 
 # Environment impact
 environment-impact:
-  tagline: "Impact"
-  title: "Nachhaltige Wirkung in echten Zahlen"
-  subtitle: "Basierend auf den aktuellsten SmartBuoy-Netzwerkstatistiken."
+  tagline: 'Impact'
+  title: 'Nachhaltige Wirkung in echten Zahlen'
+  subtitle: 'Basierend auf den aktuellsten SmartBuoy-Netzwerkstatistiken.'
   metrics:
-    co2: "Kilogramm CO₂, die durch schnellere Reservierungen vermieden werden."
-    fuel: "Liter Kraftstoff, die bei der Suche nach freien Bojen eingespart werden."
-    fuel-unit: "L"
-    seabed: "Quadratmeter Meeresboden, die vor Ankern geschützt werden."
-    microplastic: "Kilogramm Mikroplastik, die dank langlebiger Bojen nicht ins Meer gelangen."
-    microplastic-unit: "kg"
-  footnote: "Clevere Buchungen und robuste Bojen von SmartBuoy sorgen bereits für mehr Meeresschutz."
-  unavailable: "Live-Umweltstatistiken sind derzeit nicht verfügbar. Schau bald wieder vorbei und sieh, wie SmartBuoy die Ozeane sauberer hält."
+    co2: 'Kilogramm CO₂, die durch schnellere Reservierungen vermieden werden.'
+    fuel: 'Liter Kraftstoff, die bei der Suche nach freien Bojen eingespart werden.'
+    fuel-unit: 'L'
+    seabed: 'Quadratmeter Meeresboden, die vor Ankern geschützt werden.'
+    microplastic: 'Kilogramm Mikroplastik, die dank langlebiger Bojen nicht ins Meer gelangen.'
+    microplastic-unit: 'kg'
+  footnote: 'Clevere Buchungen und robuste Bojen von SmartBuoy sorgen bereits für mehr Meeresschutz.'
+  unavailable: 'Live-Umweltstatistiken sind derzeit nicht verfügbar. Schau bald wieder vorbei und sieh, wie SmartBuoy die Ozeane sauberer hält.'
 
 # Buoy section (Die Boje product page)
 buoy:
   hero:
-    tagline: "Die Boje"
-    title: "Die Smarte Boje"
-    subtitle: "Digitale Reservierung. Verlässliche Technik. Schutz für die Natur."
+    tagline: 'Die Boje'
+    title: 'Die Smarte Boje'
+    subtitle: 'Digitale Reservierung. Verlässliche Technik. Schutz für die Natur.'
   cta:
-    button: "Bleib auf dem Laufenden"
-    banner-button: "Kontakt aufnehmen"
+    button: 'Bleib auf dem Laufenden'
+    banner-button: 'Kontakt aufnehmen'
   newsletter-modal:
-    intro: "Melde dich für unseren Newsletter an! So erfährst du als Erste/r, wann Verkauf und Buchung starten und bekommst Updates zu Features, Termine und nachhaltigen Bojenlösungen."
-    close-label: "Newsletter-Dialog schließen"
-    email-label: "E-Mail"
-    disclaimer: "Mit dem Absenden des Formulars bestätigst du, dass du mit der Erhebung deiner personenbezogenen Daten einverstanden bist."
+    intro: 'Melde dich für unseren Newsletter an! So erfährst du als Erste/r, wann Verkauf und Buchung starten und bekommst Updates zu Features, Termine und nachhaltigen Bojenlösungen.'
+    close-label: 'Newsletter-Dialog schließen'
+    email-label: 'E-Mail'
+    disclaimer: 'Mit dem Absenden des Formulars bestätigst du, dass du mit der Erhebung deiner personenbezogenen Daten einverstanden bist.'
     hint: "Du kannst deine Einwilligung jederzeit widerrufen - am einfachsten, indem du den Widerruf an folgende E-Mail-Adresse schickst: <a href='mailto:office@smartbuoy.eu'>office@smartbuoy.eu</a>. Durch den Widerruf wird die Rechtmäßigkeit der aufgrund der Einwilligung bis zum Widerruf erfolgten Verarbeitung nicht berührt. Weitere Informationen findest du in unserer <a href='{privacyUrl}'>Datenschutzerklärung</a>."
-    submit-button: "Newsletter abonnieren"
+    submit-button: 'Newsletter abonnieren'
   tech:
-    title: "Technische Details"
-    subtitle: "Die wichtigsten technischen Daten der SmartBuoy Boje im Überblick."
+    title: 'Technische Details'
+    subtitle: 'Die wichtigsten technischen Daten der SmartBuoy Boje im Überblick.'
     content: |-
       **Gehäusematerial:** CFK & GFK
       **Korrosionsschutz:** Meerwasserbeständige Komponenten aus dem Yachtbau
@@ -116,7 +116,7 @@ buoy:
       - TCKT Wels (Bewitterungstest, dynamische Prüfung, Druckprüfung)
       - CE-Kennzeichnung
   ecology:
-    title: "Nachhaltigkeit & Ökologie"
+    title: 'Nachhaltigkeit & Ökologie'
     content: |-
       Der Schutz der Küsten ist ein zentrales Ziel von SmartBuoy.
       Durch digitale Buchung und klare Belegung reduzieren wir Such- und Fahrbewegungen auf dem Wasser, das spart Treibstoff und senkt CO₂-Emissionen.
@@ -131,123 +131,128 @@ buoy:
 
       SmartBuoy liefert Technik, die nicht nur funktioniert, sondern Verantwortung übernimmt.
   carousel:
-    title: "Warum SmartBuoy"
-    subtitle: "SmartBuoy verbindet verlässliche Technik mit intelligenter digitaler Steuerung und macht Anlegen sicherer, einfacher und effizienter."
-    tagline: "Features"
+    title: 'Warum SmartBuoy'
+    subtitle: 'SmartBuoy verbindet verlässliche Technik mit intelligenter digitaler Steuerung und macht Anlegen sicherer, einfacher und effizienter.'
+    tagline: 'Features'
   download:
-    title: "Downloads"
-    subtitle: "Benutzerhandbücher, Zertifikate und weitere Dokumente."
+    title: 'Downloads'
+    subtitle: 'Benutzerhandbücher, Zertifikate und weitere Dokumente.'
   faq:
-    title: "Häufig gestellte Fragen"
-    sub-title: "Hier sind einige häufig gestellte Fragen zur SmartBuoy-Hardware."
-    tagline: "FAQ"
+    title: 'Häufig gestellte Fragen'
+    sub-title: 'Hier sind einige häufig gestellte Fragen zur SmartBuoy-Hardware.'
+    tagline: 'FAQ'
 
 # Operator section
 operator:
   hero:
-    tagline: "Betreiber Dashboard"
-    title: "Verwalte deine Bojen in einem Dashboard"
-    sub-title: "Überwache die Auslastung in Echtzeit und steigere den Umsatz mit weniger Aufwand."
+    tagline: 'Betreiber Dashboard'
+    title: 'Verwalte deine Bojen in einem Dashboard'
+    sub-title: 'Überwache die Auslastung in Echtzeit und steigere den Umsatz mit weniger Aufwand.'
     get-started: "Los Geht's"
-    learn-more: "Mehr Erfahren"
+    learn-more: 'Mehr Erfahren'
   cta:
-    button: "Bleib auf dem Laufenden"
-    banner-button: "Kontakt aufnehmen"
+    button: 'Bleib auf dem Laufenden'
+    banner-button: 'Kontakt aufnehmen'
   video:
   highlights:
-    title: "Unsere Vorteile"
-    sub-title: "SmartBuoy bietet Betreibern eine ganzheitliche, benutzerfreundliche und nachhaltige Option, die es ihnen ermöglicht, ihre Bojen effizienter und effektiver zu verwalten."
-    tagline: "Vorteile"
+    title: 'Unsere Vorteile'
+    sub-title: 'SmartBuoy bietet Betreibern eine ganzheitliche, benutzerfreundliche und nachhaltige Option, die es ihnen ermöglicht, ihre Bojen effizienter und effektiver zu verwalten.'
+    tagline: 'Vorteile'
   carousel:
-    title: "Für Betreiber entwickelt"
-    sub-title: "Zentrale Funktionen für effiziente Bojenfeld-Operationen."
-    tagline: "Features"
+    title: 'Für Betreiber entwickelt'
+    sub-title: 'Zentrale Funktionen für effiziente Bojenfeld-Operationen.'
+    tagline: 'Features'
   use-cases:
-    title: "Unsere Anwendungsfälle"
-    sub-title: "Die SmartBuoy-Lösung bietet Bojenfeldbetreibern vielfältige Anwendungsfälle, die eine effiziente Verwaltung, proaktives Wartungsmanagement und eine verbesserte Kundenbindung ermöglichen."
-    tagline: "Anwendungsfälle"
+    title: 'Unsere Anwendungsfälle'
+    sub-title: 'Die SmartBuoy-Lösung bietet Bojenfeldbetreibern vielfältige Anwendungsfälle, die eine effiziente Verwaltung, proaktives Wartungsmanagement und eine verbesserte Kundenbindung ermöglichen.'
+    tagline: 'Anwendungsfälle'
   testimonials:
-    title: "Was unsere Kunden sagen"
+    title: 'Was unsere Kunden sagen'
   faq:
-    title: "Häufig gestellte Fragen"
-    sub-title: "Hier sind einige häufig gestellte Fragen zu unserer Lösung für Bojenbetreiber."
-    tagline: "FAQ"
+    title: 'Häufig gestellte Fragen'
+    sub-title: 'Hier sind einige häufig gestellte Fragen zu unserer Lösung für Bojenbetreiber.'
+    tagline: 'FAQ'
 
 # Über uns
 about:
   hero:
-    tagline: "Über uns"
-    title: "SmartBuoy"
-    subtitle: "Wer wir sind"
+    tagline: 'Über uns'
+    title: 'SmartBuoy'
+    subtitle: 'Wer wir sind'
   cta:
-    button: "Bleib auf dem Laufenden"
-    banner-button: "Kontakt aufnehmen"
+    button: 'Bleib auf dem Laufenden'
+    banner-button: 'Kontakt aufnehmen'
   intro:
     paragraph1: "**SmartBuoy entwickelt smarte Bojen, um Anlegen sicherer, komfortabler und ökologisch verantwortlicher zu machen.** Wir sind Skipper, Techniker und Unternehmer mit einer gemeinsamen Überzeugung:\nTechnologie soll das Leben auf dem Wasser einfacher machen, nicht komplizierter. Und sie soll die Natur schützen, nicht belasten."
-    subheadline: "Smarte Bojen für Skipper von Skippern"
+    subheadline: 'Smarte Bojen für Skipper von Skippern'
   story:
-    title: "Wie alles begann"
-    paragraph1: "SmartBuoy wurde 2023 von Michael, Georg und Jakob gegründet. Die Idee entstand nicht im Büro, sondern auf einer privaten Bootsfahrt."
+    title: 'Wie alles begann'
+    paragraph1: 'SmartBuoy wurde 2023 von Michael, Georg und Jakob gegründet. Die Idee entstand nicht im Büro, sondern auf einer privaten Bootsfahrt.'
     paragraph2: "Unsere Gründer Michi und Georg, Geschäftsführer eines Yachtbauunternehmens, standen vor einem alltäglichen Problem: Nicht dort anlegen zu können, wo man eigentlich hinmöchte, sondern dort, wo zufällig noch eine Boje frei ist. \n\nStatt einem entspannten Abend im Lieblingsrestaurant bedeutete das:"
-    bullets: "unnötiges Bojensuchen|zusätzliche Fahrten|Treibstoffverschwendung|Stress am Ende eines eigentlich schönen Tages|Intrasparente Kosten"
+    bullets: 'unnötiges Bojensuchen|zusätzliche Fahrten|Treibstoffverschwendung|Stress am Ende eines eigentlich schönen Tages|Intrasparente Kosten'
     conclusion: "Aus diesem Frust wurde eine einfache Frage:\nWarum gibt es keine planbare, faire und nachhaltige Lösung für Bojenplätze?\n\nDie Antwort darauf ist SmartBuoy."
   timeline:
-    title: "Vom Konzept zur Boje"
-    subtitle: "SmartBuoy ist das Ergebnis jahrelanger Entwicklung, Tests und Lernschleifen. Schritt für Schritt vom Gedanken zur marktreifen Lösung."
+    title: 'Vom Konzept zur Boje'
+    subtitle: 'SmartBuoy ist das Ergebnis jahrelanger Entwicklung, Tests und Lernschleifen. Schritt für Schritt vom Gedanken zur marktreifen Lösung.'
   values:
-    tagline: "WERTE"
-    title: "Wofür wir stehen"
+    tagline: 'WERTE'
+    title: 'Wofür wir stehen'
     subtitle: |-
       Unsere Werte sind nicht nur ein Marketingversprechen.
       Sie leiten Entscheidungen, im Produkt, im Team und im Umgang mit Partnern.
 
 # Team
 team:
-  title: "Unser Team"
-  subtitle: "Wir sind ein Team aus leidenschaftlichen Seglern, Ingenieuren und Unternehmern, die sich der nachhaltigen Gestaltung der maritimen Industrie verschrieben haben."
+  title: 'Unser Team'
+  subtitle: 'Wir sind ein Team aus leidenschaftlichen Seglern, Ingenieuren und Unternehmern, die sich der nachhaltigen Gestaltung der maritimen Industrie verschrieben haben.'
 
 # Contact
 contact:
   hero:
-    tagline: "Kontakt"
-    title: "Du willst die erste Welle nicht verpassen?"
-    image-alt: "SmartBuoy Boje im Wasser"
+    tagline: 'Kontakt'
+    title: 'Du willst die erste Welle nicht verpassen?'
+    image-alt: 'SmartBuoy Boje im Wasser'
   form:
-    title: "Schreib uns eine Nachricht!"
-    subtitle: "Schau zuerst kurz in unsere FAQs - vielleicht findest du dort schon deine Antwort. Wenn nicht, ist unser Support-Team persönlich für dich da."
-    name-label: "Name"
-    role-label: "Skipper oder Betreiber"
-    role-skipper: "Skipper"
-    role-operator: "Betreiber"
-    email-label: "E-Mail"
-    newsletter-label: "Ja, ich möchte den SmartBuoy Newsletter abonnieren."
-    message-label: "Nachricht"
-    disclaimer: "Mit dem Absenden des Kontaktformulars bestätigst du, dass du mit der Erhebung deiner personenbezogenen Daten einverstanden bist."
+    title: 'Schreib uns eine Nachricht!'
+    subtitle: 'Schau zuerst kurz in unsere FAQs - vielleicht findest du dort schon deine Antwort. Wenn nicht, ist unser Support-Team persönlich für dich da.'
+    name-label: 'Name'
+    role-label: 'Skipper oder Betreiber'
+    role-skipper: 'Skipper'
+    role-operator: 'Betreiber'
+    email-label: 'E-Mail'
+    newsletter-label: 'Ja, ich möchte den SmartBuoy Newsletter abonnieren.'
+    message-label: 'Nachricht'
+    disclaimer: 'Mit dem Absenden des Kontaktformulars bestätigst du, dass du mit der Erhebung deiner personenbezogenen Daten einverstanden bist.'
     disclaimer-hint: "Du kannst deine Einwilligung jederzeit widerrufen - am einfachsten, indem du den Widerruf an folgende E-Mail-Adresse schickst: <a href='mailto:office@smartbuoy.eu'>office@smartbuoy.eu</a>. Durch den Widerruf wird die Rechtmäßigkeit der aufgrund der Einwilligung bis zum Widerruf erfolgten Verarbeitung nicht berührt. Weitere Informationen findest du in unserer <a href='/de/datenschutz'>Datenschutzerklärung</a>."
-    description: "Unser Support-Team antwortet dir in der Regel innerhalb von 24 Geschäftsstunden."
-    button: "Nachricht senden"
+    description: 'Unser Support-Team antwortet dir in der Regel innerhalb von 24 Geschäftsstunden.'
+    button: 'Nachricht senden'
+    sending: 'Wird gesendet...'
+    success-title: 'Nachricht gesendet!'
+    success-message: 'Danke für deine Nachricht. Unser Support-Team antwortet dir in der Regel innerhalb von 24 Geschäftsstunden.'
+    success-button: 'Weitere Nachricht senden'
+    error-message: 'Beim Senden deiner Nachricht ist etwas schiefgelaufen. Bitte versuche es erneut oder schreib uns direkt an contact@smartbuoy.eu.'
   features:
-    title: "Wir helfen dir gerne!"
+    title: 'Wir helfen dir gerne!'
     general-support:
-      title: "Allgemeiner Support"
-      description: "Schreib uns bei Fragen zu deinem Konto, zur Navigation auf der Website, zu Zahlungen, zu gekauften Vorlagen oder zur Nutzung der Website."
+      title: 'Allgemeiner Support'
+      description: 'Schreib uns bei Fragen zu deinem Konto, zur Navigation auf der Website, zu Zahlungen, zu gekauften Vorlagen oder zur Nutzung der Website.'
     contact-sales:
-      title: "Vertrieb"
-      description: "Schreib uns bei Fragen zu Käufen, Anpassungen, Lizenzen oder zu bestimmten Vorlagen."
+      title: 'Vertrieb'
+      description: 'Schreib uns bei Fragen zu Käufen, Anpassungen, Lizenzen oder zu bestimmten Vorlagen.'
     technical-support:
-      title: "Technischer Support"
-      description: "Schreib uns bei technischen Problemen wie Installation, Bearbeitung, Kompatibilität oder Download-Fehlern."
-    email: "E-Mail"
-    location: "Standort"
+      title: 'Technischer Support'
+      description: 'Schreib uns bei technischen Problemen wie Installation, Bearbeitung, Kompatibilität oder Download-Fehlern.'
+    email: 'E-Mail'
+    location: 'Standort'
 
 # Blog
 blog:
-  title: "Der Blog"
-  subtitle: "Neuigkeiten, Anleitungen und Updates von SmartBuoy."
-  back-to-blog: "Zurück zum Blog"
-  related-posts: "Ähnliche Beiträge"
-  view-all-posts: "Alle Beiträge"
-  page: "Seite"
-  category: "Kategorie"
-  tag: "Tag"
-  posts-by-tag: "Beiträge mit Tag"
+  title: 'Der Blog'
+  subtitle: 'Neuigkeiten, Anleitungen und Updates von SmartBuoy.'
+  back-to-blog: 'Zurück zum Blog'
+  related-posts: 'Ähnliche Beiträge'
+  view-all-posts: 'Alle Beiträge'
+  page: 'Seite'
+  category: 'Kategorie'
+  tag: 'Tag'
+  posts-by-tag: 'Beiträge mit Tag'

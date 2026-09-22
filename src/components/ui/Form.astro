@@ -1,125 +1,217 @@
 ---
 import type { Form as Props } from '~/types';
+import { Icon } from 'astro-icon/components';
 import Button from '~/components/ui/Button.astro';
 
-const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } = Astro.props;
+const {
+  inputs,
+  textarea,
+  disclaimer,
+  button = 'Contact us',
+  description = '',
+  sending = 'Sending...',
+  successTitle = 'Message sent!',
+  successMessage = 'Thanks for reaching out.',
+  successButton = 'Send another message',
+  errorMessage = 'Something went wrong. Please try again.',
+} = Astro.props;
 ---
 
-<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-  <input type="hidden" name="form-name" value="contact" />
-  <p class="hidden">
-    <label>
-      Don’t fill this out if you’re human: <input name="bot-field" />
-    </label>
-  </p>
-  {inputs &&
-    inputs.map(
-      ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '', options, variant, required }) =>
-        name &&
-        (type === 'radio' && variant === 'toggle' && options?.length ? (
-          <div class="mb-6">
-            {label && <label class="block text-sm font-medium mb-2">{label}</label>}
-            <div
-              class="flex w-full p-0.5 rounded-lg border border-gray-200 dark:border-[#4a4a4a] bg-gray-100 dark:bg-[#242424]"
-              role="group"
-              aria-label={label}
-            >
-              {options.map((opt, i) => (
-                <label class="cursor-pointer flex-1 text-center py-2.5 px-4 text-sm font-medium rounded-md transition-colors has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:shadow-sm">
-                  <input type="radio" name={name} value={opt.value} required={required} class="sr-only" />
-                  {opt.label}
-                </label>
-              ))}
+<div data-form-root class="relative">
+  <form
+    name="contact"
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    data-contact-form
+    data-sending-label={sending}
+  >
+    <input type="hidden" name="form-name" value="contact" />
+    <p class="hidden">
+      <label>
+        Don’t fill this out if you’re human: <input name="bot-field" />
+      </label>
+    </p>
+    {inputs &&
+      inputs.map(
+        ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '', options, variant, required }) =>
+          name &&
+          (type === 'radio' && variant === 'toggle' && options?.length ? (
+            <div class="mb-6">
+              {label && <label class="block text-sm font-medium mb-2">{label}</label>}
+              <div
+                class="flex w-full p-0.5 rounded-lg border border-gray-200 dark:border-[#4a4a4a] bg-gray-100 dark:bg-[#242424]"
+                role="group"
+                aria-label={label}
+              >
+                {options.map((opt, i) => (
+                  <label class="cursor-pointer flex-1 text-center py-2.5 px-4 text-sm font-medium rounded-md transition-colors has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:shadow-sm">
+                    <input type="radio" name={name} value={opt.value} required={required} class="sr-only" />
+                    {opt.label}
+                  </label>
+                ))}
+              </div>
             </div>
-          </div>
-        ) : type === 'checkbox' ? (
-          <div class="mb-6 flex items-start">
-            <div class="mt-0.5 flex">
+          ) : type === 'checkbox' ? (
+            <div class="mb-6 flex items-start">
+              <div class="mt-0.5 flex">
+                <input
+                  type="checkbox"
+                  name={name}
+                  id={name}
+                  required={required}
+                  class="cursor-pointer mt-1 h-4 w-4 rounded-sm border-gray-300 text-primary focus:ring-primary"
+                />
+              </div>
+              <div class="ml-3">
+                <label for={name} class="cursor-pointer select-none text-sm text-gray-700 dark:text-gray-300">
+                  {label}
+                </label>
+              </div>
+            </div>
+          ) : (
+            <div class="mb-6">
+              {label && (
+                <label for={name} class="block text-sm font-medium">
+                  {label}
+                </label>
+              )}
               <input
-                type="checkbox"
+                type={type}
                 name={name}
                 id={name}
+                autocomplete={autocomplete}
+                placeholder={placeholder}
                 required={required}
-                class="cursor-pointer mt-1 h-4 w-4 rounded-sm border-gray-300 text-primary focus:ring-primary"
+                class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-[#4a4a4a] bg-white dark:bg-[#1f1f1f]"
               />
             </div>
-            <div class="ml-3">
-              <label for={name} class="cursor-pointer select-none text-sm text-gray-700 dark:text-gray-300">
-                {label}
-              </label>
-            </div>
-          </div>
-        ) : (
-          <div class="mb-6">
-            {label && (
-              <label for={name} class="block text-sm font-medium">
-                {label}
-              </label>
-            )}
-            <input
-              type={type}
-              name={name}
-              id={name}
-              autocomplete={autocomplete}
-              placeholder={placeholder}
-              required={required}
-              class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-[#4a4a4a] bg-white dark:bg-[#1f1f1f]"
-            />
-          </div>
-        ))
+          ))
+      )}
+
+    {textarea && (
+      <div>
+        <label for="textarea" class="block text-sm font-medium">
+          {textarea.label}
+        </label>
+        <textarea
+          id="textarea"
+          name={textarea.name ? textarea.name : 'message'}
+          rows={textarea.rows ? textarea.rows : 4}
+          placeholder={textarea.placeholder}
+          required={textarea.required}
+          class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-[#4a4a4a] bg-white dark:bg-[#1f1f1f]"
+        ></textarea>
+      </div>
     )}
 
-  {textarea && (
-    <div>
-      <label for="textarea" class="block text-sm font-medium">
-        {textarea.label}
-      </label>
-      <textarea
-        id="textarea"
-        name={textarea.name ? textarea.name : 'message'}
-        rows={textarea.rows ? textarea.rows : 4}
-        placeholder={textarea.placeholder}
-        required={textarea.required}
-        class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-[#4a4a4a] bg-white dark:bg-[#1f1f1f]"
-      ></textarea>
-    </div>
-  )}
-
-  {disclaimer && (
-    <div class="mt-3 flex items-start">
-      <div class="flex mt-0.5">
-        <input
-          id="disclaimer"
-          name="disclaimer"
-          type="checkbox"
-          class="cursor-pointer mt-1 h-4 w-4 shrink-0 rounded-sm border-gray-300 text-primary accent-primary focus:ring-primary"
-        />
-      </div>
-      <div class="ml-3">
-        <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
-          {disclaimer.label}
-        </label>
-        {disclaimer.hint && (
-          <p
-            class="mt-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400 [&_a]:underline [&_a]:text-primary hover:[&_a]:text-primary/80"
-            set:html={disclaimer.hint}
+    {disclaimer && (
+      <div class="mt-3 flex items-start">
+        <div class="flex mt-0.5">
+          <input
+            id="disclaimer"
+            name="disclaimer"
+            type="checkbox"
+            class="cursor-pointer mt-1 h-4 w-4 shrink-0 rounded-sm border-gray-300 text-primary accent-primary focus:ring-primary"
           />
-        )}
+        </div>
+        <div class="ml-3">
+          <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
+            {disclaimer.label}
+          </label>
+          {disclaimer.hint && (
+            <p
+              class="mt-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400 [&_a]:underline [&_a]:text-primary hover:[&_a]:text-primary/80"
+              set:html={disclaimer.hint}
+            />
+          )}
+        </div>
       </div>
-    </div>
-  )}
+    )}
 
-  {button && (
-    <div class="mt-10 grid">
-      <Button variant="primary" type="submit">
-        {button}
-      </Button>
+    <div
+      data-form-error
+      class="hidden mt-4 items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-900/20 dark:text-red-400"
+    >
+      <Icon name="tabler:alert-circle" class="mt-0.5 h-4 w-4 shrink-0" />
+      <span data-form-error-text>{errorMessage}</span>
     </div>
-  )}
 
-  {description && (
-    <div class="mt-3 text-center">
-      <p class="text-sm text-gray-600 dark:text-gray-400">{description}</p>
+    {button && (
+      <div class="mt-10 grid">
+        <Button variant="primary" type="submit" data-submit-button>
+          <span data-submit-label>{button}</span>
+        </Button>
+      </div>
+    )}
+
+    {description && (
+      <div class="mt-3 text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400">{description}</p>
+      </div>
+    )}
+  </form>
+
+  <div data-form-success class="hidden flex-col items-center justify-center px-4 py-10 text-center">
+    <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+      <Icon name="tabler:check" class="h-7 w-7" />
     </div>
-  )}
-</form>
+    <h3 class="text-xl font-bold text-gray-900 dark:text-white">{successTitle}</h3>
+    <p class="mt-2 max-w-sm text-sm text-gray-600 dark:text-gray-400">{successMessage}</p>
+    <Button variant="secondary" type="button" data-form-reset class="mt-6">
+      {successButton}
+    </Button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-form-root]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-contact-form]');
+    const successPanel = root.querySelector<HTMLElement>('[data-form-success]');
+    const errorPanel = root.querySelector<HTMLElement>('[data-form-error]');
+    const submitButton = root.querySelector<HTMLButtonElement>('[data-submit-button]');
+    const submitLabel = root.querySelector<HTMLElement>('[data-submit-label]');
+    const resetButton = root.querySelector<HTMLButtonElement>('[data-form-reset]');
+    if (!form || !successPanel) return;
+
+    const originalLabel = submitLabel?.textContent ?? '';
+    const sendingLabel = form.dataset.sendingLabel || originalLabel;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorPanel?.classList.add('hidden');
+      errorPanel?.classList.remove('flex');
+      submitButton?.setAttribute('disabled', 'true');
+      if (submitLabel) submitLabel.textContent = sendingLabel;
+
+      try {
+        const body = new URLSearchParams();
+        new FormData(form).forEach((value, key) => body.append(key, value.toString()));
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+        if (!response.ok) throw new Error(`Form submission failed with status ${response.status}`);
+
+        form.classList.add('hidden');
+        successPanel.classList.remove('hidden');
+        successPanel.classList.add('flex');
+      } catch (error) {
+        console.error('Contact form submission failed', error);
+        errorPanel?.classList.remove('hidden');
+        errorPanel?.classList.add('flex');
+      } finally {
+        submitButton?.removeAttribute('disabled');
+        if (submitLabel) submitLabel.textContent = originalLabel;
+      }
+    });
+
+    resetButton?.addEventListener('click', () => {
+      form.reset();
+      successPanel.classList.add('hidden');
+      successPanel.classList.remove('flex');
+      form.classList.remove('hidden');
+    });
+  });
+</script>

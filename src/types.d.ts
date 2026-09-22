@@ -246,6 +246,11 @@ export interface Form {
   disclaimer?: Disclaimer;
   button?: string;
   description?: string;
+  sending?: string;
+  successTitle?: string;
+  successMessage?: string;
+  successButton?: string;
+  errorMessage?: string;
 }
 
 // WIDGETS
