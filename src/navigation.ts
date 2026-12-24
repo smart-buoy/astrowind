@@ -1,4 +1,7 @@
 import { getPermalink, getBlogPermalink, getHomePermalink } from './utils/permalinks';
+import { hasChangelog } from './utils/changelog-feed';
+
+const showChangelog = await hasChangelog();
 
 export const headerData = {
   links: [
@@ -55,7 +58,8 @@ export const footerData = {
     {
       title: 'support',
       links: [
-        { text: 'contact', href: getPermalink('/contact') }
+        { text: 'contact', href: getPermalink('/contact') },
+        ...(showChangelog ? [{ text: 'changelog', href: getPermalink('/changelog') }] : []),
       ],
     },
   ],

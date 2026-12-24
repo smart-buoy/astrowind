@@ -73,6 +73,7 @@ export const routes = {
     'legal-notice': 'legal-notice',
     privacy: 'privacy',
     terms: 'terms',
+    changelog: 'changelog',
   },
   de: {
     'the-buoy': 'die-boje',
@@ -85,5 +86,6 @@ export const routes = {
     'legal-notice': 'impressum',
     privacy: 'datenschutz',
     terms: 'agb',
+    changelog: 'neuerungen',
   },
 } as const;

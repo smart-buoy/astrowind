@@ -1,0 +1,94 @@
+---
+import HeroText from '~/components/widgets/HeroText.astro';
+import ChangelogDays from '~/components/widgets/ChangelogDays.astro';
+import { ENTRY_TYPES } from '~/utils/changelog';
+import { getChangelog } from '~/utils/changelog-feed';
+import { getLangFromUrl, useTranslations } from '~/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const audiences = await getChangelog(lang);
+const labels = Object.fromEntries(ENTRY_TYPES.map((type) => [type, t(`changelog.types.${type}`)]));
+const blank = [{ day: '1970-01-01', releases: [{ product: '', entries: [{ type: '', locale: lang, text: '' }] }] }];
+---
+
+<HeroText title={t('changelog.title')} subtitle={t('changelog.subtitle')} />
+
+<div class="px-4 sm:px-6 pb-12 md:pb-20 mx-auto max-w-4xl" data-changelog={lang} data-labels={JSON.stringify(labels)}>
+  {audiences.map(({ audience, days }) => (
+    <section id={audience} class="scroll-mt-[72px] pt-8" data-audience={audience} hidden={days.length === 0}>
+      <h2 class="text-3xl font-bold font-heading leading-tighter tracking-tighter mb-6">{t(`nav.${audience}`)}</h2>
+      <div data-days>
+        <ChangelogDays days={days} />
+      </div>
+    </section>
+  ))}
+  <p data-empty hidden class="text-center text-lg text-muted dark:text-slate-300">
+    {t('changelog.empty')}
+  </p>
+  <template>
+    <ChangelogDays days={blank} />
+  </template>
+</div>
+
+<script>
+  // The page is complete without this script. It only replaces the notes when the feed is newer than the build.
+  import { formatDay, groupByDay, parseFeed, type ChangelogDay } from '~/utils/changelog';
+
+  const root = document.querySelector<HTMLElement>('[data-changelog]')!;
+  const lang = root.dataset.changelog!;
+  const labels: Record<string, string> = JSON.parse(root.dataset.labels!);
+  const template = root.querySelector('template')!.content;
+
+  const find = (parent: ParentNode, selector: string) => parent.querySelector<HTMLElement>(selector)!;
+  const copy = (selector: string, list: string) => {
+    const element = find(template, selector).cloneNode(true) as HTMLElement;
+    find(element, list).replaceChildren();
+    return element;
+  };
+
+  const renderDay = ({ day, releases }: ChangelogDay) => {
+    const dayElement = copy('[data-day]', '[data-releases]');
+    const time = dayElement.querySelector('time')!;
+    time.dateTime = day;
+    time.textContent = formatDay(day, lang);
+
+    for (const { product, entries } of releases) {
+      const release = copy('[data-release]', '[data-entries]');
+      find(release, '[data-product]').textContent = product;
+
+      for (const { type, locale, text } of entries) {
+        const entry = find(template, '[data-entry]').cloneNode(true) as HTMLElement;
+        find(entry, '[data-type]').textContent = Object.hasOwn(labels, type) ? labels[type] : '';
+        const textElement = find(entry, '[data-text]');
+        textElement.textContent = text;
+        if (locale !== lang) textElement.lang = locale;
+        find(release, '[data-entries]').append(entry);
+      }
+      find(dayElement, '[data-releases]').append(release);
+    }
+    return dayElement;
+  };
+
+  const words = (element: HTMLElement) => element.textContent.replace(/\s+/g, '');
+
+  const refresh = async (section: HTMLElement) => {
+    const response = await fetch(`/feed/${section.dataset.audience}/${lang}.json`, { credentials: 'omit' });
+    const feed = response.ok ? parseFeed(await response.json()) : null;
+    if (!feed) return;
+
+    const days = document.createElement('div');
+    days.append(...groupByDay(feed).map(renderDay));
+    const current = find(section, '[data-days]');
+    if (words(days) === words(current)) return;
+
+    current.replaceChildren(...days.children);
+    section.hidden = !current.hasChildNodes();
+  };
+
+  const sections = [...root.querySelectorAll<HTMLElement>('[data-audience]')];
+  // Without a feed that can be read, the page stays as it was built
+  await Promise.allSettled(sections.map(refresh));
+  find(root, '[data-empty]').hidden = sections.some((section) => !section.hidden);
+</script>

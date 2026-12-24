@@ -1,0 +1,50 @@
+---
+import { ENTRY_TYPES, formatDay, type ChangelogDay } from '~/utils/changelog';
+import { getLangFromUrl, useTranslations } from '~/i18n/utils';
+
+export interface Props {
+  days: ChangelogDay[];
+}
+
+const { days } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const label = (type: string) => ((ENTRY_TYPES as readonly string[]).includes(type) ? t(`changelog.types.${type}`) : '');
+---
+
+{/* The script in ChangelogPage.astro fills copies of the elements with a data attribute */}
+{days.map(({ day, releases }) => (
+  <div
+    data-day
+    class="grid gap-4 md:grid-cols-[11rem_1fr] md:gap-8 py-8 border-t border-gray-200 dark:border-[#4a4a4a]"
+  >
+    <h3 class="text-lg font-bold">
+      <time datetime={day}>{formatDay(day, lang)}</time>
+    </h3>
+    <div data-releases class="space-y-8">
+      {releases.map(({ product, entries }) => (
+        <div data-release>
+          <p data-product class="font-bold mb-3 empty:hidden">
+            {product}
+          </p>
+          <ul data-entries class="space-y-3">
+            {entries.map(({ type, locale, text }) => (
+              <li data-entry>
+                <span
+                  data-type
+                  class="mr-2 rounded-sm bg-gray-100 dark:bg-[#4a4a4a] px-2 py-0.5 text-sm font-medium empty:hidden"
+                >
+                  {label(type)}
+                </span>
+                <span data-text class="text-muted dark:text-slate-300" lang={locale === lang ? undefined : locale}>
+                  {text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+))}

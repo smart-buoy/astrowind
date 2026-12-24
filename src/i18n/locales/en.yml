@@ -15,6 +15,7 @@ nav:
   terms: 'Terms and Conditions'
   cookie-settings: 'Cookie Settings'
   sdg: 'SDG'
+  changelog: 'What’s New'
 
 # Shared call-to-action banner
 shared-cta:
@@ -254,3 +255,15 @@ blog:
   category: 'Category'
   tag: 'Tag'
   posts-by-tag: 'Posts by tag'
+
+# Changelog
+changelog:
+  title: 'What’s New'
+  subtitle: 'New features, improvements and fixes in the SmartBuoy apps.'
+  empty: 'There are no release notes at the moment.'
+  types:
+    new: 'New'
+    improved: 'Improved'
+    fixed: 'Fixed'
+    removed: 'Removed'
+    security: 'Security'
