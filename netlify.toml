@@ -2,6 +2,12 @@
   publish = "dist"
   command = "npm run build"
 
+# The changelog is only in deploy previews. To publish it, set "true" for production.
+[context.production.environment]
+  CHANGELOG_ENABLED = "false"
+[context.deploy-preview.environment]
+  CHANGELOG_ENABLED = "true"
+
 # Force canonical domain for SEO
 [[redirects]]
   from = "/*"

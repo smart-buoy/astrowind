@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '~/layouts/PageLayout.astro';
+import ChangelogPage from '~/changelog/ChangelogPage.astro';
+import { hasChangelog } from '~/utils/changelog-feed';
+
+// A dynamic route, because a fixed one would exist even when there is nothing to show
+export const getStaticPaths = (async () =>
+  (await hasChangelog()) ? [{ params: { changelog: 'changelog' } }] : []) satisfies GetStaticPaths;
+
+const metadata = {
+  title: 'What’s New',
+  description: 'What is new, improved and fixed in the SmartBuoy apps for buoy owners and skippers.',
+};
+---
+
+<Layout metadata={metadata}>
+  <ChangelogPage />
+</Layout>
