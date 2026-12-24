@@ -1,6 +1,6 @@
 ---
 import HeroText from '~/components/widgets/HeroText.astro';
-import ChangelogDays from '~/components/widgets/ChangelogDays.astro';
+import ChangelogDays from '~/changelog/ChangelogDays.astro';
 import { ENTRY_TYPES } from '~/utils/changelog';
 import { getChangelog } from '~/utils/changelog-feed';
 import { getLangFromUrl, useTranslations } from '~/i18n/utils';
@@ -48,6 +48,11 @@ const blank = [{ day: '1970-01-01', releases: [{ product: '', entries: [{ type: 
     return element;
   };
 
+  const setText = (element: HTMLElement, text: string) => {
+    element.textContent = text;
+    element.hidden = !text;
+  };
+
   const renderDay = ({ day, releases }: ChangelogDay) => {
     const dayElement = copy('[data-day]', '[data-releases]');
     const time = dayElement.querySelector('time')!;
@@ -56,11 +61,11 @@ const blank = [{ day: '1970-01-01', releases: [{ product: '', entries: [{ type: 
 
     for (const { product, entries } of releases) {
       const release = copy('[data-release]', '[data-entries]');
-      find(release, '[data-product]').textContent = product;
+      setText(find(release, '[data-product]'), product);
 
       for (const { type, locale, text } of entries) {
         const entry = find(template, '[data-entry]').cloneNode(true) as HTMLElement;
-        find(entry, '[data-type]').textContent = Object.hasOwn(labels, type) ? labels[type] : '';
+        setText(find(entry, '[data-type]'), Object.hasOwn(labels, type) ? labels[type] : '');
         const textElement = find(entry, '[data-text]');
         textElement.textContent = text;
         if (locale !== lang) textElement.lang = locale;

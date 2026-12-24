@@ -20,6 +20,9 @@ import { unified } from '@astrojs/markdown-remark';
 import rehypeSlug from 'rehype-slug';
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehypePlugin } from './src/utils/frontmatter';
 
+import { changelog } from './src/changelog/integration';
+import { isChangelogEnabled } from './src/utils/changelog-switch';
+
 import react from '@astrojs/react';
 
 import netlify from '@astrojs/netlify';
@@ -283,6 +286,7 @@ export default defineConfig({
       config: './src/config.yaml',
     }),
     react(),
+    ...(isChangelogEnabled() ? [changelog()] : []),
     jopSoftwarecookieconsent(cookieConsentConfig),
   ],
 

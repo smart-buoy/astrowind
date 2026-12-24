@@ -1,9 +1,10 @@
 import { languages, defaultLang } from '~/i18n/ui';
+import { isChangelogEnabled } from './changelog-switch';
 import { AUDIENCES, groupByDay, parseFeed, type Audience, type ChangelogDay, type Feed } from './changelog';
 
 /** Build only. CHANGELOG_FEED_URL points a local build at another feed, for example at sample files. */
 const FEED_URL = process.env.CHANGELOG_FEED_URL || new URL('/feed', import.meta.env.SITE).href;
-/** Written by src/pages/changelog.json.ts: the data of the last build, for when the feed cannot be read. */
+/** Written by src/changelog/data.json.ts: the data of the last build, for when the feed cannot be read. */
 const LAST_GOOD_URL = new URL('/changelog.json', import.meta.env.SITE).href;
 
 const LOCALES = Object.keys(languages);
@@ -45,8 +46,12 @@ export async function getChangelog(lang: string): Promise<{ audience: Audience; 
   });
 }
 
-/** False until there is something to show in every language: no page, no footer link, nothing in the sitemap. */
+/**
+ * False until there is something to show in every language: no page, no footer link, nothing in the sitemap.
+ * Always false when the changelog is off, and then nothing is loaded.
+ */
 export async function hasChangelog(): Promise<boolean> {
+  if (!isChangelogEnabled()) return false;
   const all = await Promise.all(LOCALES.map(getChangelog));
   return all.every((audiences) => audiences.some(({ days }) => days.length > 0));
 }

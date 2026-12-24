@@ -15,25 +15,23 @@ const label = (type: string) => ((ENTRY_TYPES as readonly string[]).includes(typ
 
 {/* The script in ChangelogPage.astro fills copies of the elements with a data attribute */}
 {days.map(({ day, releases }) => (
-  <div
-    data-day
-    class="grid gap-4 md:grid-cols-[11rem_1fr] md:gap-8 py-8 border-t border-gray-200 dark:border-[#4a4a4a]"
-  >
+  <div data-day class="grid gap-4 md:gap-8 py-8 border-t border-gray-200 dark:border-[#4a4a4a]">
     <h3 class="text-lg font-bold">
       <time datetime={day}>{formatDay(day, lang)}</time>
     </h3>
-    <div data-releases class="space-y-8">
+    <div data-releases class="space-y-4">
       {releases.map(({ product, entries }) => (
         <div data-release>
-          <p data-product class="font-bold mb-3 empty:hidden">
+          <p data-product class="font-bold mb-3" hidden={!product}>
             {product}
           </p>
-          <ul data-entries class="space-y-3">
+          <ul data-entries class="space-y-2">
             {entries.map(({ type, locale, text }) => (
               <li data-entry>
                 <span
                   data-type
-                  class="mr-2 rounded-sm bg-gray-100 dark:bg-[#4a4a4a] px-2 py-0.5 text-sm font-medium empty:hidden"
+                  class="mr-2 rounded-sm bg-gray-100 px-2 py-0.5 text-sm font-medium"
+                  hidden={!label(type)}
                 >
                   {label(type)}
                 </span>
@@ -48,3 +46,16 @@ const label = (type: string) => ((ENTRY_TYPES as readonly string[]).includes(typ
     </div>
   </div>
 ))}
+
+<style>
+  /* Not as Tailwind classes: those would be added to the stylesheet of the whole site, even when the changelog is off */
+  :global(.dark) [data-type] {
+    background-color: #4a4a4a;
+  }
+
+  @media (width >= 48rem) {
+    [data-day] {
+      grid-template-columns: 11rem 1fr;
+    }
+  }
+</style>
